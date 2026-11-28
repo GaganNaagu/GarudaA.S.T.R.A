@@ -214,6 +214,7 @@ export async function updateAlertStatus(id: string, status: string) {
   })
   invalidateClientCache('evidence')
   invalidateClientCache('timeline')
+  invalidateClientCache('ranking')
   return res
 }
 
@@ -410,6 +411,7 @@ export async function searchPerson(id: string) {
   const res = await fetchApi(`/search/person/${id}`, { method: 'POST' })
   invalidateClientCache('evidence')
   invalidateClientCache('timeline')
+  invalidateClientCache('ranking')
   return res
 }
 
@@ -417,6 +419,7 @@ export async function massSearch() {
   const res = await fetchApi('/search/mass', { method: 'POST' })
   invalidateClientCache('evidence')
   invalidateClientCache('timeline')
+  invalidateClientCache('ranking')
   return res
 }
 
@@ -511,9 +514,10 @@ export async function updateSightingStatus(
       review_notes
     })
   })
-  // Invalidate case evidence and timeline caches on status change
+  // Invalidate case evidence, timeline, and ranking caches on status change
   invalidateClientCache('evidence')
   invalidateClientCache('timeline')
+  invalidateClientCache('ranking')
   return res
 }
 
@@ -584,6 +588,133 @@ export async function getCaseTimeline(
       full_name: '',
       total_events: 0,
       events: []
+    }
+  }
+}
+
+// ----------------------------------------------------
+// Smart Match Ranking & Composite Scoring (Phase 2.2)
+// ----------------------------------------------------
+
+export interface ScoreMetricDetail {
+  raw: number
+  normalized: number
+  weight: number
+  weighted_contribution: number
+}
+
+export interface ScoreBreakdown {
+  similarity: ScoreMetricDetail
+  quality: ScoreMetricDetail
+  recency: ScoreMetricDetail
+}
+
+export interface RankedCandidateItem {
+  rank: number
+  sighting_id: string
+  missing_person_id: string
+  detection_event_id?: string | null
+  composite_score: number
+  similarity_score: number
+  quality_score: number
+  similarity_norm: number
+  quality_norm: number
+  recency_norm: number
+  age_hours: number
+  verification_status: 'Unreviewed' | 'Confirmed' | 'Rejected'
+  crop_image_path: string
+  full_frame_path: string
+  model_version: string
+  bounding_box?: { x: number; y: number; w: number; h: number } | Record<string, any> | null
+  camera_id?: string | null
+  camera_name?: string | null
+  location_name?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  detected_at: string
+  reviewed_by_id?: string | null
+  reviewed_at?: string | null
+  review_notes?: string | null
+  breakdown: ScoreBreakdown
+}
+
+export interface RankedCaseResponse {
+  case_id: string
+  case_number: string
+  full_name: string
+  total_candidates: number
+  weights: {
+    similarity: number
+    quality: number
+    recency: number
+    [key: string]: number
+  }
+  sort_by: 'composite_score' | 'similarity' | 'quality' | 'recency'
+  sort_dir: 'desc' | 'asc'
+  status_filter?: 'Unreviewed' | 'Confirmed' | 'Rejected' | null
+  candidates: RankedCandidateItem[]
+}
+
+export interface RankedCaseQueryOptions {
+  w_similarity?: number
+  w_quality?: number
+  w_recency?: number
+  sort_by?: 'composite_score' | 'similarity' | 'quality' | 'recency'
+  sort_dir?: 'desc' | 'asc'
+  status_filter?: 'Unreviewed' | 'Confirmed' | 'Rejected' | 'ALL' | null
+}
+
+export async function getRankedCaseMatches(
+  caseId: string,
+  options: RankedCaseQueryOptions = {},
+  forceFresh: boolean = false
+): Promise<RankedCaseResponse> {
+  const wSimilarity = options.w_similarity ?? 0.60
+  const wQuality = options.w_quality ?? 0.25
+  const wRecency = options.w_recency ?? 0.15
+  const sortBy = options.sort_by ?? 'composite_score'
+  const sortDir = options.sort_dir ?? 'desc'
+  const statusFilter =
+    options.status_filter && options.status_filter !== 'ALL' ? options.status_filter : null
+
+  const cacheKey = `ranking-${caseId}-${wSimilarity}-${wQuality}-${wRecency}-${sortBy}-${sortDir}-${statusFilter || 'ALL'}`
+  if (!forceFresh) {
+    const cached = clientCache.get(cacheKey)
+    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+      return cached.data
+    }
+  }
+
+  try {
+    const params = new URLSearchParams()
+    params.append('w_similarity', String(wSimilarity))
+    params.append('w_quality', String(wQuality))
+    params.append('w_recency', String(wRecency))
+    params.append('sort_by', sortBy)
+    params.append('sort_dir', sortDir)
+    if (statusFilter) {
+      params.append('status_filter', statusFilter)
+    }
+
+    const data = await fetchApi(`/ranking/case/${caseId}?${params.toString()}`)
+    clientCache.set(cacheKey, { data, timestamp: Date.now() })
+    return data
+  } catch (err) {
+    console.warn(`Failed to fetch ranked candidates for case ${caseId}, fallback to empty ranking`, err)
+    return {
+      case_id: caseId,
+      case_number: '',
+      full_name: '',
+      total_candidates: 0,
+      weights: {
+        similarity: wSimilarity,
+        quality: wQuality,
+        recency: wRecency,
+      },
+      sort_by: sortBy,
+      sort_dir: sortDir,
+      status_filter: statusFilter,
+      candidates: [],
     }
   }
 }
