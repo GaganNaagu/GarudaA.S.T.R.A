@@ -13,9 +13,9 @@
 
 ### 2. Smart Match Ranking & Scoring (Phase 2.2 — Track B)
 
-- [ ] **RANK-01**: System calculates composite score for candidate sightings: $\text{Final Score} = w_1 \cdot \text{Similarity} + w_2 \cdot \text{Quality} + w_3 \cdot \text{Recency}$.
-- [ ] **RANK-02**: Dashboard displays ranked leaderboard table of candidate matches sorted by composite score rather than raw binary yes/no.
-- [ ] **RANK-03**: Interface provides a score explanation tooltip breaking down the exact percentage weights contributing to each candidate's score.
+- [x] **RANK-01**: System calculates composite score for candidate sightings: $\text{Final Score} = w_1 \cdot \text{Similarity} + w_2 \cdot \text{Quality} + w_3 \cdot \text{Recency}$.
+- [x] **RANK-02**: Dashboard displays ranked leaderboard table of candidate matches sorted by composite score rather than raw binary yes/no.
+- [x] **RANK-03**: Interface provides a score explanation tooltip breaking down the exact percentage weights contributing to each candidate's score.
 
 ### 3. AI Investigation Timeline (Phase 2.3 — Track A)
 
@@ -90,7 +90,7 @@
 | Requirement | Sub-Phase | Track | Status |
 |-------------|-----------|-------|--------|
 | EVID-01, EVID-02, EVID-03 | Phase 2.1 | Track A | Pending |
-| RANK-01, RANK-02, RANK-03 | Phase 2.2 | Track B | Pending |
+| RANK-01, RANK-02, RANK-03 | Phase 2.2 | Track B | Complete |
 | TIME-01, TIME-02, TIME-03 | Phase 2.3 | Track A | Pending |
 | ALRT-01, ALRT-02, ALRT-03 | Phase 2.4 | Track B | Pending |
 | SRCH-01, SRCH-02, SRCH-03 | Phase 3.1 | Track A | Pending |

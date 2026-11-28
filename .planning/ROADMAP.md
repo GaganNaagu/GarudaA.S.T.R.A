@@ -20,7 +20,7 @@ GARUDA A.S.T.R.A transitions from a core face-recognition pipeline into an AI-as
 
 - [x] **Phase 1: Database Foundation, Core APIs & Mobile Baseline** - Initial monorepo scaffolding, FastAPI REST & WebSocket server, YOLOv8 face detector, and Expo patrol app.
 - [x] **Phase 2.1: Evidence Vault & Verification Architecture (Track A)** - Full forensic record per sighting and interactive verification workflow.
-- [ ] **Phase 2.2: Smart Match Ranking & Composite Scoring Engine (Track B)** - Replace binary match with transparent, weighted candidate leaderboard.
+- [x] **Phase 2.2: Smart Match Ranking & Composite Scoring Engine (Track B)** - Replace binary match with transparent, weighted candidate leaderboard.
 - [x] **Phase 2.3: AI Investigation Timeline (Track A)** - Chronological reconstruction of all events in a missing person case.
 - [ ] **Phase 2.4: Intelligent Alert Center (Track B)** - Automated priority triage, multi-attribute filtering, and batch operations.
 - [ ] **Phase 3.1: AI Search Session Wizard & WebSocket Progress (Track A)** - Active investigator search console with real-time percentage progress.
@@ -69,8 +69,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02.2-01: Backend composite scoring service & ranked candidate query endpoint
-- [ ] 02.2-02: Ranked Leaderboard Table UI with score explanation tooltips
+- [x] 02.2-01: Backend composite scoring service & ranked candidate query endpoint
+- [x] 02.2-02: Ranked Leaderboard Table UI with score explanation tooltips
 
 ---
 
@@ -238,7 +238,7 @@ Plans:
 | Phase | Track | Description | Plans | Status |
 |---|---|---|---|---|
 | **Phase 2.1** | Track A | Evidence Vault & Verification Architecture | 2/2 | Completed |
-| **Phase 2.2** | Track B | Smart Match Ranking Engine & Leaderboard | 0/2 | Ready to plan |
+| **Phase 2.2** | Track B | Smart Match Ranking Engine & Leaderboard | 2/2 | Completed |
 | **Phase 2.3** | Track A | AI Investigation Timeline Aggregator | 0/2 | Waiting |
 | **Phase 2.4** | Track B | Intelligent Alert Center Prioritization | 0/2 | Waiting |
 | **Phase 3.1** | Track A | AI Search Session Wizard & Progress | 0/2 | Waiting |
