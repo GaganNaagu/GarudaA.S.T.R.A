@@ -203,8 +203,66 @@ export async function fetchApi(endpoint: string, options: RequestInit = {}) {
   }
 }
 
-export async function getAlerts() {
-  return fetchApi(`/alerts/?t=${Date.now()}`, { cache: 'no-store' })
+export interface AlertFilters {
+  priority?: 'ALL' | 'High' | 'Medium' | 'Low'
+  status?: string
+  camera_id?: string
+  missing_person_id?: string
+  date_from?: string
+  date_to?: string
+}
+
+export interface AlertBatchActionRequest {
+  alert_ids: string[]
+  action: 'acknowledge' | 'verify' | 'dismiss' | 'assign'
+  officer_id?: string
+  notes?: string
+}
+
+export interface AlertBatchActionResponse {
+  updated_count: number
+  failed_ids: string[]
+  action: string
+  alerts: any[]
+}
+
+export async function getAlerts(filters?: AlertFilters) {
+  const params = new URLSearchParams()
+  params.append('t', String(Date.now()))
+  if (filters) {
+    if (filters.priority && filters.priority !== 'ALL') params.append('priority', filters.priority)
+    if (filters.status && filters.status !== 'ALL') params.append('status', filters.status)
+    if (filters.camera_id) params.append('camera_id', filters.camera_id)
+    if (filters.missing_person_id) params.append('missing_person_id', filters.missing_person_id)
+    if (filters.date_from) params.append('date_from', filters.date_from)
+    if (filters.date_to) params.append('date_to', filters.date_to)
+  }
+  return fetchApi(`/alerts/?${params.toString()}`, { cache: 'no-store' })
+}
+
+export async function batchAlertAction(payload: AlertBatchActionRequest): Promise<AlertBatchActionResponse> {
+  const res = await fetchApi('/alerts/batch', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  invalidateClientCache('evidence')
+  invalidateClientCache('timeline')
+  invalidateClientCache('ranking')
+  invalidateClientCache('alerts')
+  return res
+}
+
+export async function getPatrolOfficers() {
+  try {
+    const users = await fetchApi('/admin/users')
+    if (!Array.isArray(users)) return []
+    return users.filter((u: any) => {
+      const roleName = String(u.role?.name || u.role || '').toLowerCase()
+      return roleName === 'officer' || roleName === 'patrol'
+    })
+  } catch {
+    return []
+  }
 }
 
 export async function updateAlertStatus(id: string, status: string) {
