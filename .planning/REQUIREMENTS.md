@@ -25,9 +25,9 @@
 
 ### 4. Intelligent Alert Center (Phase 2.4 — Track B)
 
-- [ ] **ALRT-01**: System auto-classifies alerts into High, Medium, and Low priority tiers based on composite confidence and verification state.
-- [ ] **ALRT-02**: Web dashboard alerts view supports multi-attribute filtering (priority, status, date, camera) and grouping by missing person.
-- [ ] **ALRT-03**: Dispatchers can perform batch actions (acknowledge all, assign patrol unit, or dismiss false positives).
+- [x] **ALRT-01**: System auto-classifies alerts into High, Medium, and Low priority tiers based on composite confidence and verification state.
+- [x] **ALRT-02**: Web dashboard alerts view supports multi-attribute filtering (priority, status, date, camera) and grouping by missing person.
+- [x] **ALRT-03**: Dispatchers can perform batch actions (acknowledge all, assign patrol unit, or dismiss false positives).
 
 ### 5. AI Search Session (Phase 3.1 — Track A)
 
@@ -92,7 +92,7 @@
 | EVID-01, EVID-02, EVID-03 | Phase 2.1 | Track A | Pending |
 | RANK-01, RANK-02, RANK-03 | Phase 2.2 | Track B | Complete |
 | TIME-01, TIME-02, TIME-03 | Phase 2.3 | Track A | Pending |
-| ALRT-01, ALRT-02, ALRT-03 | Phase 2.4 | Track B | Pending |
+| ALRT-01, ALRT-02, ALRT-03 | Phase 2.4 | Track B | Complete |
 | SRCH-01, SRCH-02, SRCH-03 | Phase 3.1 | Track A | Pending |
 | HEAT-01, HEAT-02, HEAT-03 | Phase 3.2 | Track B | Pending |
 | REPT-01, REPT-02 | Phase 3.3 | Track A | Pending |

@@ -22,7 +22,7 @@ GARUDA A.S.T.R.A transitions from a core face-recognition pipeline into an AI-as
 - [x] **Phase 2.1: Evidence Vault & Verification Architecture (Track A)** - Full forensic record per sighting and interactive verification workflow.
 - [x] **Phase 2.2: Smart Match Ranking & Composite Scoring Engine (Track B)** - Replace binary match with transparent, weighted candidate leaderboard.
 - [x] **Phase 2.3: AI Investigation Timeline (Track A)** - Chronological reconstruction of all events in a missing person case.
-- [ ] **Phase 2.4: Intelligent Alert Center (Track B)** - Automated priority triage, multi-attribute filtering, and batch operations.
+- [x] **Phase 2.4: Intelligent Alert Center (Track B)** - Automated priority triage, multi-attribute filtering, and batch operations.
 - [ ] **Phase 3.1: AI Search Session Wizard & WebSocket Progress (Track A)** - Active investigator search console with real-time percentage progress.
 - [ ] **Phase 3.2: Sighting Heatmap & Leaflet Spatial Layer (Track B)** - Sighting concentration density visualized over the city map.
 - [ ] **Phase 3.3: Server-Side PDF Case Dossier Generator (Track A)** - Downloadable, publication-quality investigation report.
@@ -101,8 +101,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02.4-01: Alert priority classifier logic & batch management endpoints
-- [ ] 02.4-02: Redesigned Alert Center dashboard with filters, badges & audio cues
+- [x] 02.4-01: Alert priority classifier logic & batch management endpoints
+- [x] 02.4-02: Redesigned Alert Center dashboard with filters, badges & audio cues
 
 ---
 
@@ -240,7 +240,7 @@ Plans:
 | **Phase 2.1** | Track A | Evidence Vault & Verification Architecture | 2/2 | Completed |
 | **Phase 2.2** | Track B | Smart Match Ranking Engine & Leaderboard | 2/2 | Completed |
 | **Phase 2.3** | Track A | AI Investigation Timeline Aggregator | 0/2 | Waiting |
-| **Phase 2.4** | Track B | Intelligent Alert Center Prioritization | 0/2 | Waiting |
+| **Phase 2.4** | Track B | Intelligent Alert Center Prioritization | 2/2 | Completed |
 | **Phase 3.1** | Track A | AI Search Session Wizard & Progress | 0/2 | Waiting |
 | **Phase 3.2** | Track B | Sighting Heatmap & Leaflet Spatial Layer | 0/2 | Waiting |
 | **Phase 3.3** | Track A | Server-Side PDF Case Dossier Generator | 0/2 | Waiting |
