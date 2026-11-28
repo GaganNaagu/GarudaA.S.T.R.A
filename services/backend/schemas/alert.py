@@ -1,5 +1,5 @@
-from pydantic import BaseModel, ConfigDict
-from typing import Optional, List
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Optional, List, Literal
 from datetime import datetime
 import uuid
 
@@ -56,8 +56,25 @@ class AlertRead(BaseModel):
     detection_event: Optional[DetectionEventRead] = None
     missing_person: Optional[MissingPersonBrief] = None
     assignments: Optional[List[AssignmentRead]] = None
+    priority_tier: Optional[str] = None
+    priority_reason: Optional[str] = None
+    camera_name: Optional[str] = None
+    verification_status: Optional[str] = None
+    composite_score: Optional[float] = None
 
     model_config = ConfigDict(from_attributes=True)
 
 class AlertStatusUpdate(BaseModel):
     status: str
+
+class AlertBatchActionRequest(BaseModel):
+    alert_ids: List[uuid.UUID] = Field(..., min_length=1)
+    action: Literal["acknowledge", "verify", "dismiss", "assign"]
+    officer_id: Optional[uuid.UUID] = None
+    notes: Optional[str] = None
+
+class AlertBatchActionResponse(BaseModel):
+    updated_count: int
+    failed_ids: List[uuid.UUID] = []
+    action: str
+    alerts: List[AlertRead] = []
