@@ -18,7 +18,8 @@ import {
   User,
   Info,
   Clock,
-  Trash2
+  Trash2,
+  Trophy
 } from 'lucide-react'
 import { 
   getMissingPerson, 
@@ -28,11 +29,14 @@ import {
   SightingEvidence, 
   getCaseEvidence, 
   getCaseTimeline, 
-  CaseTimelineResponse 
+  CaseTimelineResponse,
+  getRankedCaseMatches,
+  RankedCaseResponse
 } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
 import { EvidenceVaultTab } from '@/components/evidence/EvidenceVaultTab'
 import { InvestigationTimelineTab } from '@/components/timeline/InvestigationTimelineTab'
+import { RankedLeaderboardTab } from '@/components/ranking/RankedLeaderboardTab'
 
 export default function CaseDetailPage() {
   const params = useParams()
@@ -44,8 +48,9 @@ export default function CaseDetailPage() {
 
   const [person, setPerson] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<'evidence' | 'timeline' | 'overview'>('evidence')
+  const [activeTab, setActiveTab] = useState<'evidence' | 'leaderboard' | 'timeline' | 'overview'>('evidence')
   const [evidenceList, setEvidenceList] = useState<SightingEvidence[]>([])
+  const [rankingData, setRankingData] = useState<RankedCaseResponse | null>(null)
   const [timelineData, setTimelineData] = useState<CaseTimelineResponse | null>(null)
   const [selectedSightingId, setSelectedSightingId] = useState<string | null>(null)
   const [confirmedCount, setConfirmedCount] = useState(0)
@@ -57,13 +62,15 @@ export default function CaseDetailPage() {
     setIsLoading(true)
     try {
       // Parallel non-blocking fetch to eliminate network waterfalls
-      const [data, evidence, timeline] = await Promise.all([
+      const [data, evidence, ranking, timeline] = await Promise.all([
         getMissingPerson(id),
         getCaseEvidence(id),
+        getRankedCaseMatches(id),
         getCaseTimeline(id)
       ])
       setPerson(data)
       setEvidenceList(evidence)
+      setRankingData(ranking)
       setTimelineData(timeline)
 
       const confirmed = evidence.filter((s: SightingEvidence) => s.verification_status === 'Confirmed').length
@@ -257,6 +264,20 @@ export default function CaseDetailPage() {
 
         <button
           role="tab"
+          aria-selected={activeTab === 'leaderboard'}
+          onClick={() => setActiveTab('leaderboard')}
+          className={`pb-3 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
+            activeTab === 'leaderboard'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          <Trophy className="w-4 h-4" />
+          Match Leaderboard ({rankingData?.total_candidates ?? evidenceList.length})
+        </button>
+
+        <button
+          role="tab"
           aria-selected={activeTab === 'timeline'}
           onClick={() => setActiveTab('timeline')}
           className={`pb-3 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
@@ -297,6 +318,17 @@ export default function CaseDetailPage() {
           initialEvidence={evidenceList}
           selectedSightingId={selectedSightingId}
           onEvidenceChange={(count) => setConfirmedCount(count)}
+        />
+      </div>
+
+      <div className={activeTab === 'leaderboard' ? 'block' : 'hidden'}>
+        <RankedLeaderboardTab
+          caseId={id}
+          initialRanking={rankingData}
+          onInspectSighting={(sightingId) => {
+            setSelectedSightingId(sightingId)
+            setActiveTab('evidence')
+          }}
         />
       </div>
 
