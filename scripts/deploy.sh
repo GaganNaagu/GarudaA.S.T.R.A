@@ -182,11 +182,10 @@ if echo "$CHANGED_FILES" | grep -qE "^services/ai/"; then
 fi
 
 # 8. Check Nginx configuration & PPT Hub subdomain
-if echo "$CHANGED_FILES" | grep -qE "^apps/ppt-hub/"; then
-  NGINX_SITE="/etc/nginx/sites-available/garuda-astra"
-  if [ -f "$NGINX_SITE" ] && ! grep -q "ppt.garudaastra.dpdns.org" "$NGINX_SITE"; then
-    log "Adding ppt.garudaastra.dpdns.org virtual host to Nginx..."
-    sudo tee -a "$NGINX_SITE" > /dev/null <<'PPT_NGINX'
+NGINX_SITE="/etc/nginx/sites-available/garuda-astra"
+if [ -d "$APP_DIR/apps/ppt-hub" ] && [ -f "$NGINX_SITE" ] && ! grep -q "ppt.garudaastra.dpdns.org" "$NGINX_SITE"; then
+  log "Adding ppt.garudaastra.dpdns.org virtual host to Nginx..."
+  sudo tee -a "$NGINX_SITE" > /dev/null <<'PPT_NGINX'
 
 # Presentation Hub (ppt.garudaastra.dpdns.org)
 server {
@@ -202,9 +201,8 @@ server {
     }
 }
 PPT_NGINX
-    sudo nginx -t && sudo systemctl reload nginx
-    success "ppt.garudaastra.dpdns.org enabled in Nginx."
-  fi
+  sudo nginx -t && sudo systemctl reload nginx
+  success "ppt.garudaastra.dpdns.org enabled in Nginx."
 fi
 
 if echo "$CHANGED_FILES" | grep -qE "^docker/nginx/|^nginx/"; then
