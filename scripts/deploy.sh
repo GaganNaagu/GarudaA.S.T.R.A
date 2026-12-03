@@ -206,7 +206,6 @@ PPT_NGINX
 fi
 
 if echo "$CHANGED_FILES" | grep -qE "^docker/nginx/|^nginx/"; then
-if echo "$CHANGED_FILES" | grep -qE "^docker/nginx/|^nginx/"; then
   log "Nginx configuration updated. Reloading Nginx..."
   sudo nginx -t && sudo systemctl reload nginx
   success "Nginx reloaded cleanly."
