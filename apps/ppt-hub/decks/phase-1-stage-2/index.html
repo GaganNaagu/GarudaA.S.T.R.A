@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARUDA A.S.T.R.A — Major Project Phase-I:Stage-II Progress & Demo</title>
+
+    <!-- Fonts: Outfit (Crisp Display), DM Sans (High-Legibility Body), JetBrains Mono (Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (GARUDA A.S.T.R.A PROJECT THEME)
+           =========================================== */
+        :root {
+            --stage-bg: #050811;
+            --slide-bg: #090e1a;
+            --card-bg: #111827;
+            --card-alt: #162033;
+            --border-subtle: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-dim: #64748b;
+            --gold: #f59e0b;
+            --cyan: #38bdf8;
+            --green: #10b981;
+            --purple: #a78bfa;
+            --red: #ef4444;
+
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.55s;
+        }
+
+        /* ===========================================
+           BASE RESET
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===========================================
+           FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           Slides are authored at 1920x1080 and scaled as a whole.
+           =========================================== */
+
+        /* 1. Lock the browser viewport */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+            font-family: var(--font-body);
+            color: var(--text-primary);
+        }
+
+        /* 2. Full-window deck viewport */
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 3. Fixed 16:9 design canvas.
+           JavaScript sets transform: translate(...) scale(...). */
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        /* 4. Slides stack inside the fixed stage.
+           Content must be laid out at 1920x1080, not reflowed per device. */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #090e1a);
+            transition: opacity 0.4s var(--ease-out-expo), visibility 0.4s;
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* 5. Keep media inside authored slide bounds */
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* 6. Presentation chrome stays outside the slide design system
+           Minimal, unobtrusive top-right control so slide content & footers are never covered */
+        .deck-controls {
+            position: fixed;
+            top: 14px;
+            right: 18px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(17, 24, 39, 0.55);
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(8px);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+            opacity: 0.45;
+            transition: opacity 0.25s ease;
+        }
+
+        .deck-controls:hover {
+            opacity: 0.95;
+        }
+
+        /* 7. Print one fixed-size 16:9 slide per page (preserve exact dark theme & colors) */
+        @page {
+            size: 1920px 1080px;
+            margin: 0;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #090e1a;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #090e1a;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .deck-controls,
+            .edit-hotzone,
+            .edit-toggle {
+                display: none !important;
+            }
+        }
+
+        /* 8. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           ANIMATIONS (STAGGERED REVEAL)
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.08s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.16s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.24s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.32s;
+        }
+
+        .delay-5 {
+            transition-delay: 0.40s;
+        }
+
+        /* ===========================================
+           SHARED SLIDE CHROME & LAYOUT (1920x1080)
+           =========================================== */
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 7px;
+            background: linear-gradient(90deg, var(--gold), var(--cyan), var(--green));
+        }
+
+        .slide-inner {
+            position: relative;
+            width: 1920px;
+            height: 1080px;
+            padding: 38px 56px 62px 56px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-header {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 22px;
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        .tag-pill.gold {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold);
+        }
+
+        .tag-pill.green {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: var(--green);
+        }
+
+        .tag-pill.purple {
+            background: rgba(167, 139, 250, 0.14);
+            border-color: rgba(167, 139, 250, 0.4);
+            color: var(--purple);
+        }
+
+        h1.hero-title {
+            font-family: var(--font-display);
+            font-size: 92px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.02;
+            color: var(--text-primary);
+        }
+
+        h2.slide-title {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            line-height: 1.12;
+            color: var(--text-primary);
+        }
+
+        .slide-subtitle {
+            font-size: 24px;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+
+        .slide-footer {
+            position: absolute;
+            left: 56px;
+            right: 56px;
+            bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .slide-num {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* ===========================================
+           CARDS, GRIDS & SCREENSHOT FRAMES
+           =========================================== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 0.78fr 1.42fr;
+            gap: 26px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .grid-2-rev {
+            display: grid;
+            grid-template-columns: 1.45fr 0.78fr;
+            gap: 26px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+        }
+
+        .card.border-green {
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .card.border-gold {
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+
+        .card.border-cyan {
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .card.border-purple {
+            border-color: rgba(167, 139, 250, 0.45);
+        }
+
+        .card-heading {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .bullet-list li {
+            font-size: 22px;
+            line-height: 1.38;
+            color: #f1f5f9;
+            padding-left: 26px;
+            position: relative;
+        }
+
+        .bullet-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .bullet-list li strong {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .screenshot-frame {
+            background: #0b1222;
+            border: 2px solid rgba(56, 189, 248, 0.55);
+            border-radius: 16px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            min-height: 0;
+        }
+
+        .screenshot-img-wrap {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #050811;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .screenshot-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .screenshot-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2px 8px 2px 8px;
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .live-badge {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            white-space: nowrap;
+        }
+
+        /* ===========================================
+           TRACKER TABLE & KPI STRIP (SLIDE 3)
+           =========================================== */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 18px 22px;
+        }
+
+        .kpi-label {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-secondary);
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+        }
+
+        .kpi-val {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .tracker-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tracker-row {
+            display: grid;
+            grid-template-columns: 130px 1fr 145px;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 18px;
+            border-radius: 12px;
+            background: rgba(22, 33, 58, 0.65);
+            border: 1px solid var(--border-subtle);
+            font-size: 17px;
+        }
+
+        .tracker-phase {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 15px;
+        }
+
+        .status-chip {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .status-done {
+            background: rgba(16, 185, 129, 0.18);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+
+        .status-plan {
+            background: rgba(148, 163, 184, 0.12);
+            color: var(--text-secondary);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        /* ===========================================
+           ARCHITECTURE STACK (SLIDE 4)
+           =========================================== */
+        .arch-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            justify-content: space-between;
+        }
+
+        .arch-layer {
+            background: var(--card-bg);
+            border-left: 5px solid var(--cyan);
+            border-top: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 18px 24px;
+        }
+
+        .arch-layer.gold {
+            border-left-color: var(--gold);
+        }
+
+        .arch-layer.green {
+            border-left-color: var(--green);
+        }
+
+        .arch-layer.purple {
+            border-left-color: var(--purple);
+        }
+
+        .arch-layer h4 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .arch-layer p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+
+        /* ===========================================
+           FORMULA BOX (SLIDE 6)
+           =========================================== */
+        .formula-box {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-family: var(--font-mono);
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--gold);
+            text-align: center;
+        }
+
+        /* ===========================================
+           DECK CONTROLS & INLINE EDITING UI
+           =========================================== */
+        .ctrl-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .ctrl-btn:hover {
+            color: var(--text-primary);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .ctrl-dots {
+            display: none;
+        }
+
+        /* Inline editing hotzone & toggle (JS-controlled hover) */
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 90px;
+            height: 90px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+
+        .edit-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10001;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            color: var(--gold);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .edit-toggle.active {
+            background: var(--gold);
+            color: #080d1a;
+            font-weight: 700;
+        }
+
+        [contenteditable="true"] {
+            outline: 1.5px dashed rgba(245, 158, 11, 0.65);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Inline Edit Controls -->
+    <div class="edit-hotzone" title="Hover or press E to edit text"></div>
+    <button class="edit-toggle" id="editToggle" title="Toggle Edit Mode (E) | Save (Ctrl+S)">✏️ Edit (E)</button>
+
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ===================================================
+                 SLIDE 1: TITLE / INTRODUCTION
+                 =================================================== -->
+            <section class="slide active" aria-label="Slide 1: Title">
+                <div class="top-bar"></div>
+                <div class="slide-inner" style="justify-content: space-between;">
+                    <div class="reveal" style="display: flex; justify-content: space-between; align-items: center;">
+                        <img src="assets/logo_jssstu.png" alt="JSSSTU Logo" style="height: 110px; object-fit: contain;">
+                        <img src="assets/logo_garuda.png" alt="GARUDA A.S.T.R.A Logo"
+                            style="height: 150px; object-fit: contain;">
+                    </div>
+
+                    <div class="reveal delay-1" style="margin: auto 0;">
+                        <div class="tag-pill gold" style="margin-bottom: 24px;">MAJOR PROJECT  •  PROGRESS &amp; LIVE DEMO</div>
+                        <h1 class="hero-title">GARUDA A.S.T.R.A</h1>
+                        <p
+                            style="font-size: 32px; color: var(--cyan); margin-top: 18px; font-weight: 500; max-width: 1450px;">
+                            AI-Powered Public Safety Surveillance, Investigation &amp; Smart Response System
+                        </p>
+                    </div>
+
+                    <div class="reveal delay-2" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px;">
+                        <div class="card">
+                            <div class="tag-pill gold">SUBMITTED BY</div>
+                            <ul class="bullet-list" style="gap: 10px;">
+                                <li><strong>Likith S</strong> — 02JST23CS054</li>
+                                <li><strong>Gagan S G</strong> — 02JST23CS030</li>
+                                <li><strong>Nishanth Hudeda</strong> — 01JST23CS091</li>
+                                <li><strong>Ramprakash KS</strong> — 01JST23CS119</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <div class="tag-pill">PROJECT GUIDE &amp; INSTITUTION</div>
+                            <div
+                                style="font-family: var(--font-display); font-size: 30px; font-weight: 700; margin-top: 6px;">
+                                Divakara N</div>
+                            <div style="font-size: 20px; color: var(--text-secondary);">Department of Computer Science
+                                &amp; Engineering</div>
+                            <div style="font-size: 23px; color: var(--gold); font-weight: 700; margin-top: 6px;">JSS
+                                Science and Technology University</div>
+                            <div
+                                style="font-family: var(--font-mono); font-size: 16px; color: var(--green); margin-top: 4px;">
+                                Live Deployment: frontend.garudaastra.dpdns.org
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 2: PROJECT GOALS & PROBLEM CONTEXT
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 2: Project Goals">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill">01 • Problem &amp; Baseline Solution</div>
+                        <h2 class="slide-title">Project Goals &amp; Why We Upgraded</h2>
+                        <p class="slide-subtitle">Moving beyond basic face detection to a complete, verifiable investigation and response workflow.</p>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card reveal delay-1">
+                            <div class="tag-pill gold">FROM BASELINE TO INVESTIGATION PLATFORM</div>
+                            <div
+                                style="font-family: var(--font-mono); font-size: 18px; color: var(--cyan); font-weight: 700;">
+                                Detect → Verify → Rank → Reconstruct → Alert → Respond
+                            </div>
+                            <ul class="bullet-list" style="margin-top: 8px;">
+                                <li><strong>Limitations Addressed:</strong> Raw CCTV produces unverified face alerts without scene context, quality metrics, or case history.</li>
+                                <li><strong>Baseline to Investigation Workflow:</strong> Evolved from basic YOLOv8 + AdaFace matching into a verifiable end-to-end investigation platform.</li>
+                                <li><strong>Actual Improvements Achieved:</strong> Added forensic Evidence Vault, weighted Match Ranking, Investigation Timeline, and Alert Triage.</li>
+                                <li><strong>Live Cloud Platform:</strong> Deployed on GCP with real-time WebSocket synchronization across Command Center and mobile units.</li>
+                            </ul>
+                        </div>
+
+                        <div class="screenshot-frame reveal delay-2">
+                            <div class="screenshot-img-wrap">
+                                <img src="assets/dashboard_crop.png" alt="Live Command Center Dashboard">
+                            </div>
+                            <div class="screenshot-caption">
+                                <span>Live Command Overview (Sample Demo Data): Active Cases, Sighting Match, &amp; Event Log</span>
+                                <span class="live-badge">LIVE COMMAND UI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE, JSSSTU</span>
+                        <span class="slide-num">02 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 3: PROPOSED UPGRADES & COMPLETION TRACKER
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 3: Completion Tracker">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill green">02 • Upgrade Progress</div>
+                        <h2 class="slide-title">Proposed Upgrades &amp; Completion Status</h2>
+                        <p class="slide-subtitle">All 4 core investigation and alerting upgrades are completed and integrated into the live system.</p>
+                    </div>
+
+                    <div class="kpi-row reveal delay-1">
+                        <div class="kpi-box" style="border-color: rgba(16, 185, 129, 0.5);">
+                            <div class="kpi-label">BASELINE SYSTEM</div>
+                            <div class="kpi-val" style="color: var(--green);">COMPLETED ✓</div>
+                        </div>
+                        <div class="kpi-box" style="border-color: rgba(16, 185, 129, 0.5);">
+                            <div class="kpi-label">CORE UPGRADES</div>
+                            <div class="kpi-val" style="color: var(--green);">4 / 4 DONE (100%) ✓</div>
+                        </div>
+                        <div class="kpi-box" style="border-color: rgba(245, 158, 11, 0.5);">
+                            <div class="kpi-label">LIVE DEPLOYMENT</div>
+                            <div class="kpi-val" style="color: var(--gold);">CLOUD HOSTED ✓</div>
+                        </div>
+                        <div class="kpi-box">
+                            <div class="kpi-label">NEXT STEPS</div>
+                            <div class="kpi-val" style="color: var(--cyan);">UPCOMING</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0;">
+                        <div class="card border-green reveal delay-2" style="padding: 26px;">
+                            <div class="tag-pill green">COMPLETED UPGRADES ✓</div>
+                            <div class="tracker-list">
+                                <div class="tracker-row" style="grid-template-columns: 120px 1fr 110px;">
+                                    <span class="tracker-phase">Baseline</span>
+                                    <span>Case Registry, Video Scan, Face Matching, Mobile App</span>
+                                    <span class="status-chip status-done">DONE ✓</span>
+                                </div>
+                                <div class="tracker-row" style="grid-template-columns: 120px 1fr 110px;">
+                                    <span class="tracker-phase">Upgrade 1</span>
+                                    <span>Evidence Vault &amp; Verification Workflow</span>
+                                    <span class="status-chip status-done">DONE ✓</span>
+                                </div>
+                                <div class="tracker-row" style="grid-template-columns: 120px 1fr 110px;">
+                                    <span class="tracker-phase">Upgrade 2</span>
+                                    <span>Smart Match Ranking &amp; Composite Scoring</span>
+                                    <span class="status-chip status-done">DONE ✓</span>
+                                </div>
+                                <div class="tracker-row" style="grid-template-columns: 120px 1fr 110px;">
+                                    <span class="tracker-phase">Upgrade 3</span>
+                                    <span>Investigation Timeline (Chronological Case View)</span>
+                                    <span class="status-chip status-done">DONE ✓</span>
+                                </div>
+                                <div class="tracker-row" style="grid-template-columns: 120px 1fr 110px;">
+                                    <span class="tracker-phase">Upgrade 4</span>
+                                    <span>Intelligent Alert Center (Triage &amp; Batch Actions)</span>
+                                    <span class="status-chip status-done">DONE ✓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card border-cyan reveal delay-3" style="padding: 26px;">
+                            <div class="tag-pill">UPCOMING • NEXT MILESTONES</div>
+                            <div class="card-heading">Planned Major Project Modules</div>
+                            <ul class="bullet-list" style="margin-top: 6px; gap: 18px;">
+                                <li><strong>AI Search Session Wizard:</strong> Multi-step search console with live WebSocket % progress &amp; preview table.</li>
+                                <li><strong>Sighting Heatmap Layer:</strong> Leaflet spatial density overlay with radius &amp; time-range controls.</li>
+                                <li><strong>Server-Side PDF Dossier:</strong> One-click downloadable case report with crops &amp; timeline logs.</li>
+                                <li><strong>Live RTSP &amp; Movement Trail:</strong> Real-time bounding-box stream, animated travel trajectory, &amp; Docker stack.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE, JSSSTU</span>
+                        <span class="slide-num">03 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 4: ARCHITECTURE & 5-POINT ALIGNED AI PIPELINE
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 4: Architecture and AI Pipeline">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill">03 • Key Improvements</div>
+                        <h2 class="slide-title">Core System &amp; AI Improvements</h2>
+                        <p class="slide-subtitle">Four foundational improvements that make identification more accurate, explainable, and responsive.</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0;" class="reveal delay-1">
+                        <div class="card border-gold">
+                            <div class="tag-pill gold">01 • RECOGNITION ACCURACY</div>
+                            <div class="card-heading">Face Alignment &amp; Quality Filtering</div>
+                            <ul class="bullet-list">
+                                <li><strong>5-Point Landmark Alignment:</strong> Aligns angled CCTV faces before AdaFace IR50 512-D embedding extraction to reduce pose-tilt errors.</li>
+                                <li><strong>Blur Quality Filtering:</strong> Computes sharpness metrics per detection so low-quality crops are flagged and weighted accurately.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card border-green">
+                            <div class="tag-pill green">02 • EXPLAINABLE MATCHING</div>
+                            <div class="card-heading">Explainable Composite Matching</div>
+                            <ul class="bullet-list">
+                                <li><strong>Weighted Ranking:</strong> Replaces binary match/no-match with a transparent NumPy score combining similarity, quality, and recency.</li>
+                                <li><strong>Distinct Metrics:</strong> Separates raw cosine similarity, face sharpness quality, and final composite rank for human review.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card border-cyan">
+                            <div class="tag-pill">03 • SYSTEM PERFORMANCE</div>
+                            <div class="card-heading">Background Processing &amp; Responsive UI</div>
+                            <ul class="bullet-list">
+                                <li><strong>Isolated Video Subprocess:</strong> Runs OpenCV/PyTorch scanning out-of-process so FastAPI APIs and WebSockets never block.</li>
+                                <li><strong>Keep-Alive Dashboard:</strong> Preserves tab state and uses client-side caching for instant switching across evidence and timelines.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card border-purple">
+                            <div class="tag-pill purple">04 • INFRASTRUCTURE</div>
+                            <div class="card-heading">Cloud Hosting &amp; Real-Time Sync</div>
+                            <ul class="bullet-list">
+                                <li><strong>Production Cloud Stack:</strong> Hosted on GCP behind Nginx reverse proxy and Cloudflare with separate frontend/backend services.</li>
+                                <li><strong>Real-Time Telemetry:</strong> WebSocket event channel pushes new detections, alert updates, and verification states live.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE, JSSSTU</span>
+                        <span class="slide-num">04 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 5: UPGRADE 1 DEMO — EVIDENCE VAULT (PHASE 2.1)
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 5: Evidence Vault Demo">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill green">04 • Upgrade 1</div>
+                        <h2 class="slide-title">Evidence Vault &amp; Verification Architecture — Live Demo</h2>
+                        <p class="slide-subtitle">Full forensic record per sighting with 3-panel visual comparison and
+                            human-in-the-loop verification state machine.</p>
+                    </div>
+
+                    <div class="grid-2" style="grid-template-columns: 0.72fr 1.35fr;">
+                        <div class="card border-green reveal delay-1">
+                            <div class="tag-pill green">COMPLETED ✓</div>
+                            <div class="card-heading">Forensic Sighting Records</div>
+                            <ul class="bullet-list">
+                                <li><strong>3-Panel Evidence Comparison:</strong> Side-by-side Reference image, detected face crop, and full CCTV context frame.</li>
+                                <li><strong>Metadata Preservation:</strong> Stores Camera ID, timestamp, GPS, face similarity, blur quality, and model version (<code>ADAFACE-IR50</code>).</li>
+                                <li><strong>Human Verification Workflow:</strong> Operators review and toggle <code>Unreviewed → Confirmed → Rejected</code>.</li>
+                                <li><strong>Immutable Audit Records:</strong> Every verification action writes a permanent <code>ActivityLog</code> entry.</li>
+                            </ul>
+                        </div>
+
+                        <div class="screenshot-frame reveal delay-2">
+                            <div class="screenshot-img-wrap">
+                                <img src="assets/evidence_vault_crop.png" alt="Evidence Vault Tab">
+                            </div>
+                            <div class="screenshot-caption">
+                                <span>Evidence Vault (Sample Demo Data): 3-Panel Comparison &amp; Verification State</span>
+                                <span class="live-badge">LIVE DEMO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE, JSSSTU</span>
+                        <span class="slide-num">05 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 6: UPGRADE 2 DEMO — SMART MATCH RANKING (PHASE 2.2)
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 6: Smart Match Ranking Demo">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill green">05 • Upgrade 2</div>
+                        <h2 class="slide-title">Smart Match Ranking &amp; Composite Scoring Engine — Live Demo</h2>
+                        <p class="slide-subtitle">Replaced binary match/no-match with a transparent, weighted NumPy
+                            leaderboard and interactive score breakdown tooltip.</p>
+                    </div>
+
+                    <div class="grid-2-rev">
+                        <div class="screenshot-frame reveal delay-1">
+                            <div class="screenshot-img-wrap">
+                                <img src="assets/match_leaderboard_crop.png"
+                                    alt="Match Leaderboard with Score Breakdown Tooltip">
+                            </div>
+                            <div class="screenshot-caption">
+                                <span>Match Leaderboard (Sample Demo Data): Weighted Score &amp; Breakdown Tooltip</span>
+                                <span class="live-badge">LIVE DEMO</span>
+                            </div>
+                        </div>
+
+                        <div class="card border-green reveal delay-2">
+                            <div class="tag-pill green">COMPLETED ✓</div>
+                            <div class="card-heading">Composite Scoring Engine</div>
+                            <div class="formula-box">Score = w₁ × Similarity + w₂ × Quality + w₃ × Recency</div>
+                            <ul class="bullet-list" style="margin-top: 6px;">
+                                <li><strong>3 Weight Presets:</strong> Balanced (<code>60/25/15</code>), Biometric Strict (<code>80/15/5</code>), &amp; Recent Sightings (<code>45/20/35</code>).</li>
+                                <li><strong>Distinct Sub-Scores:</strong> Separates cosine face similarity, image sharpness quality, and temporal recency into one rank.</li>
+                                <li><strong>Score Breakdown Tooltip:</strong> Hovering/clicking any row reveals exact per-metric contributions for evaluator transparency.</li>
+                                <li><strong>Vectorized &amp; Tested:</strong> NumPy scoring service with REST endpoint and automated pytest verification.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE, JSSSTU</span>
+                        <span class="slide-num">06 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 7: UPGRADE 3 DEMO — INVESTIGATION TIMELINE (PHASE 2.3)
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 7: Investigation Timeline Demo">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill green">06 • Upgrade 3</div>
+                        <h2 class="slide-title">Investigation Timeline — Live Demo</h2>
+                        <p class="slide-subtitle">Chronological reconstruction of AI detections, alerts, and operator verifications for every case.</p>
+                    </div>
+
+                    <div class="grid-2" style="grid-template-columns: 0.72fr 1.35fr;">
+                        <div class="card border-green reveal delay-1">
+                            <div class="tag-pill green">COMPLETED ✓</div>
+                            <div class="card-heading">Unified Case Lifecycle</div>
+                            <ul class="bullet-list">
+                                <li><strong>Unified Chronological History:</strong> Combines case registration, reference uploads, detections, alerts, dispatch, and operator actions.</li>
+                                <li><strong>Stage-Specific Visuals:</strong> Color-coded event cards distinguish system detections from human verification steps.</li>
+                                <li><strong>Category Filtering:</strong> Filter timeline by All Events, Sightings, Alerts, or Operator Actions.</li>
+                                <li><strong>Direct Evidence &amp; Alert Links:</strong> Jump straight from any timeline entry to its associated crop or alert record.</li>
+                            </ul>
+                        </div>
+
+                        <div class="screenshot-frame reveal delay-2">
+                            <div class="screenshot-img-wrap">
+                                <img src="assets/investigation_timeline_crop.png" alt="Investigation Timeline Tab">
+                            </div>
+                            <div class="screenshot-caption">
+                                <span>Investigation Timeline (Sample Demo Data): Chronological Case History</span>
+                                <span class="live-badge">LIVE DEMO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE, JSSSTU</span>
+                        <span class="slide-num">07 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 8: UPGRADE 4 DEMO — INTELLIGENT ALERT CENTER & CLOUD
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 8: Intelligent Alert Center and Cloud">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill green">07 • Upgrade 4 &amp; Cloud Hosting</div>
+                        <h2 class="slide-title">Intelligent Alert Center &amp; Production GCP Deployment</h2>
+                        <p class="slide-subtitle">Priority-tiered alert triage with batch actions and real CCTV crops,
+                            hosted on GCP behind Nginx &amp; Cloudflare.</p>
+                    </div>
+
+                    <div class="grid-2-rev">
+                        <div class="screenshot-frame reveal delay-1">
+                            <div class="screenshot-img-wrap">
+                                <img src="assets/alert_center_crop.png" alt="Intelligent Alert Center">
+                            </div>
+                            <div class="screenshot-caption">
+                                <span>Intelligent Alert Center (Sample Demo Data): Priority Tiers &amp; Composite Badges</span>
+                                <span class="live-badge">LIVE DEMO</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 22px;" class="reveal delay-2">
+                            <div class="card border-green" style="flex: 1;">
+                                <div class="tag-pill green">APPLICATION ACHIEVEMENT ✓</div>
+                                <div class="card-heading">Alert Center &amp; Triage</div>
+                                <ul class="bullet-list" style="gap: 10px;">
+                                    <li><strong>Priority Classification:</strong> Auto-tiers into High, Medium, &amp; Low with Composite % badges.</li>
+                                    <li><strong>Multi-Attribute Filters:</strong> Filter by priority, status, camera, date, &amp; missing person.</li>
+                                    <li><strong>Batch &amp; Patrol Actions:</strong> Acknowledge all, dismiss leads, or assign patrol units.</li>
+                                </ul>
+                            </div>
+
+                            <div class="card border-gold" style="flex: 1;">
+                                <div class="tag-pill gold">INFRASTRUCTURE ACHIEVEMENT ✓</div>
+                                <div class="card-heading">GCP, Nginx, Cloudflare &amp; CI/CD</div>
+                                <ul class="bullet-list" style="gap: 10px;">
+                                    <li><strong>GCP + Nginx + Cloudflare:</strong> Separate frontend &amp; backend services under <code>garudaastra.dpdns.org</code>.</li>
+                                    <li><strong>Automated CI/CD:</strong> GitHub Actions selective deployment &amp; Android APK build automation.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE, JSSSTU</span>
+                        <span class="slide-num">08 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 9: REMAINING ROADMAP (PHASE 3 & PHASE 4)
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 9: Remaining Roadmap">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill">08 • Planned Roadmap (Not Yet Implemented)</div>
+                        <h2 class="slide-title">Upcoming Major Project Upgrades</h2>
+                        <p class="slide-subtitle">Following the 4 completed upgrades, these planned modules will add structured search, spatial analytics, and live RTSP ops.</p>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="card border-gold reveal delay-1">
+                            <div class="tag-pill gold">PLANNED • SEARCH &amp; REPORTS</div>
+                            <div class="card-heading">Structured Search &amp; Dossiers</div>
+                            <ul class="bullet-list">
+                                <li><strong>AI Search Session Wizard:</strong> Multi-step search console configuring target, camera subset, and threshold with live WebSocket % progress.</li>
+                                <li><strong>PDF Case Dossier:</strong> One-click server-side report compiling demographics, evidence crops, and timeline logs.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card border-cyan reveal delay-2">
+                            <div class="tag-pill">PLANNED • SPATIAL &amp; ANALYTICS</div>
+                            <div class="card-heading">Heatmaps &amp; Analytics</div>
+                            <ul class="bullet-list">
+                                <li><strong>Sighting Heatmap:</strong> Spatial density overlay on the map with interactive radius and time-range controls.</li>
+                                <li><strong>AI Analytics Dashboard:</strong> Case summary cards and per-camera detection trend charts.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card border-purple reveal delay-3">
+                            <div class="tag-pill purple">PLANNED • LIVE OPS &amp; PROD</div>
+                            <div class="card-heading">RTSP, Trails &amp; Docker</div>
+                            <ul class="bullet-list">
+                                <li><strong>Live RTSP Processing:</strong> Real-time stream reader with live bounding-box overlays.</li>
+                                <li><strong>Movement Trail:</strong> Chronological multi-camera trajectory playback with time scrubber.</li>
+                                <li><strong>Docker Deployment:</strong> Turnkey containerized stack &amp; <strong>Search Priority Zones</strong> recommendations.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE, JSSSTU</span>
+                        <span class="slide-num">09 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 10: CONCLUSION & THANK YOU
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 10: Conclusion and Thank You">
+                <div class="top-bar"></div>
+                <div class="slide-inner" style="justify-content: space-between;">
+                    <div class="reveal" style="display: flex; justify-content: space-between; align-items: center;">
+                        <img src="assets/logo_jssstu.png" alt="JSSSTU Logo" style="height: 95px; object-fit: contain;">
+                        <img src="assets/logo_garuda.png" alt="GARUDA A.S.T.R.A Logo"
+                            style="height: 125px; object-fit: contain;">
+                    </div>
+
+                    <div class="reveal delay-1">
+                        <div class="tag-pill green" style="margin-bottom: 14px;">CONCLUSION &amp; IMPACT</div>
+                        <h2 class="slide-title" style="font-size: 50px;">GARUDA A.S.T.R.A — From Raw Footage to
+                            Actionable Intelligence</h2>
+                    </div>
+
+                    <div class="grid-3 reveal delay-2" style="flex: 0 0 auto;">
+                        <div class="card border-green">
+                            <div class="card-heading" style="color: var(--green);">4 / 4 Upgrades Complete</div>
+                            <p style="font-size: 20px; color: #e2e8f0; line-height: 1.45;">
+                                Evidence Vault, Smart Match Ranking, Investigation Timeline, and
+                                Intelligent Alert Center are built, integrated, and live.
+                            </p>
+                        </div>
+                        <div class="card border-gold">
+                            <div class="card-heading" style="color: var(--gold);">Explainable &amp; Verifiable</div>
+                            <p style="font-size: 20px; color: #e2e8f0; line-height: 1.45;">
+                                5-point aligned AdaFace IR50 matching, composite ranking, and human-in-the-loop
+                                verification ensure accountable decisions.
+                            </p>
+                        </div>
+                        <div class="card border-cyan">
+                            <div class="card-heading" style="color: var(--cyan);">Cloud Live &amp; Next Steps</div>
+                            <p style="font-size: 20px; color: #e2e8f0; line-height: 1.45;">
+                                Deployed on GCP with Nginx, Cloudflare &amp; CI/CD; ready next for Search Wizard,
+                                Heatmaps, PDF Dossiers, &amp; Live RTSP.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card border-gold reveal delay-3"
+                        style="background: var(--card-alt); text-align: center; padding: 34px; gap: 10px;">
+                        <div
+                            style="font-family: var(--font-display); font-size: 58px; font-weight: 800; color: var(--gold); letter-spacing: 0.04em;">
+                            THANK YOU
+                        </div>
+                        <div style="font-size: 26px; color: var(--text-primary); font-weight: 600;">
+                            Transitioning to Live System Demonstration — frontend.garudaastra.dpdns.org
+                        </div>
+                        <div
+                            style="font-family: var(--font-mono); font-size: 16px; color: var(--text-secondary); margin-top: 6px;">
+                            Likith S • Gagan S G • Nishanth Hudeda • Ramprakash KS | Guide: Divakara N (Dept. of CSE,
+                            JSSSTU)
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE,
+                            JSSSTU</span>
+                        <span class="slide-num">10 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Minimal Navigation Chrome (Top-Right, Unobtrusive) -->
+    <nav class="deck-controls" aria-label="Slide Navigation">
+        <button class="ctrl-btn" id="prevBtn" title="Previous Slide (Left Arrow)">‹</button>
+        <div class="ctrl-dots" id="ctrlDots"></div>
+        <span id="slideCounter"
+            style="min-width: 52px; text-align: center; color: var(--text-primary); font-weight: 600;">01 / 10</span>
+        <button class="ctrl-btn" id="nextBtn" title="Next Slide (Right Arrow / Space)">›</button>
+    </nav>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.currentSlide = 0;
+                this.stage = document.getElementById('deckStage');
+                this.counterEl = document.getElementById('slideCounter');
+                this.dotsContainer = document.getElementById('ctrlDots');
+                this.wheelLock = false;
+
+                this.buildDots();
+                this.setupStageScale();
+                this.setupKeyboardNav();
+                this.setupWheelNav();
+                this.setupTouchNav();
+                this.setupButtonNav();
+                this.showSlide(0);
+            }
+
+            buildDots() {
+                this.slides.forEach((_, idx) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'ctrl-dot';
+                    dot.title = `Slide ${idx + 1}`;
+                    dot.addEventListener('click', () => this.showSlide(idx));
+                    this.dotsContainer.appendChild(dot);
+                });
+                this.dots = Array.from(this.dotsContainer.children);
+            }
+
+            setupStageScale() {
+                const scale = () => {
+                    const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                    const x = (window.innerWidth - 1920 * factor) / 2;
+                    const y = (window.innerHeight - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                };
+                scale();
+                window.addEventListener('resize', scale);
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.target.getAttribute('contenteditable') === 'true') return;
+                    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) {
+                        e.preventDefault();
+                        this.showSlide(this.currentSlide + 1);
+                    } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
+                        e.preventDefault();
+                        this.showSlide(this.currentSlide - 1);
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        this.showSlide(0);
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        this.showSlide(this.slides.length - 1);
+                    }
+                });
+            }
+
+            setupWheelNav() {
+                window.addEventListener('wheel', (e) => {
+                    if (this.wheelLock) return;
+                    if (Math.abs(e.deltaY) < 25) return;
+                    this.wheelLock = true;
+                    this.showSlide(this.currentSlide + (e.deltaY > 0 ? 1 : -1));
+                    setTimeout(() => { this.wheelLock = false; }, 480);
+                }, { passive: true });
+            }
+
+            setupTouchNav() {
+                let startX = 0;
+                window.addEventListener('touchstart', (e) => {
+                    startX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                window.addEventListener('touchend', (e) => {
+                    const dx = e.changedTouches[0].screenX - startX;
+                    if (Math.abs(dx) > 50) {
+                        this.showSlide(this.currentSlide + (dx < 0 ? 1 : -1));
+                    }
+                }, { passive: true });
+            }
+
+            setupButtonNav() {
+                document.getElementById('prevBtn').addEventListener('click', () => this.showSlide(this.currentSlide - 1));
+                document.getElementById('nextBtn').addEventListener('click', () => this.showSlide(this.currentSlide + 1));
+            }
+
+            showSlide(index) {
+                this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === this.currentSlide);
+                    slide.classList.toggle('visible', i === this.currentSlide);
+                });
+                this.dots.forEach((dot, i) => dot.classList.toggle('active', i === this.currentSlide));
+                this.counterEl.textContent = `${String(this.currentSlide + 1).padStart(2, '0')} / ${String(this.slides.length).padStart(2, '0')}`;
+            }
+        }
+
+        /* ===========================================
+           INLINE EDITING CONTROLLER (E / Ctrl+S)
+           =========================================== */
+        class SlideEditor {
+            constructor() {
+                this.isActive = false;
+                this.storageKey = 'garuda_astra_phase2_deck_edits_v1';
+                this.editableSelectors = 'h1, h2, h4, p, li, .card-heading, .formula-box, .tracker-row span:nth-child(2)';
+                this.restoreEdits();
+            }
+
+            toggleEditMode() {
+                this.isActive = !this.isActive;
+                const toggleBtn = document.getElementById('editToggle');
+                toggleBtn.classList.toggle('active', this.isActive);
+                toggleBtn.textContent = this.isActive ? '✓ Editing (Ctrl+S)' : '✏️ Edit (E)';
+
+                document.querySelectorAll(this.editableSelectors).forEach((el) => {
+                    if (this.isActive) {
+                        el.setAttribute('contenteditable', 'true');
+                        el.addEventListener('input', () => this.saveToStorage());
+                    } else {
+                        el.removeAttribute('contenteditable');
+                    }
+                });
+            }
+
+            saveToStorage() {
+                const data = Array.from(document.querySelectorAll(this.editableSelectors)).map((el) => el.innerHTML);
+                localStorage.setItem(this.storageKey, JSON.stringify(data));
+            }
+
+            restoreEdits() {
+                const raw = localStorage.getItem(this.storageKey);
+                if (!raw) return;
+                try {
+                    const data = JSON.parse(raw);
+                    document.querySelectorAll(this.editableSelectors).forEach((el, idx) => {
+                        if (typeof data[idx] === 'string') el.innerHTML = data[idx];
+                    });
+                } catch (_) { }
+            }
+
+            exportHtml() {
+                const wasActive = this.isActive;
+                if (wasActive) this.toggleEditMode();
+                const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'GARUDA-ASTRA-Phase2-Progress.html';
+                a.click();
+                URL.revokeObjectURL(a.href);
+                if (wasActive) this.toggleEditMode();
+            }
+        }
+
+        const deck = new SlidePresentation();
+        const editor = new SlideEditor();
+
+        // Hover hotzone with 400ms grace period (no CSS ~ selector)
+        const hotzone = document.querySelector('.edit-hotzone');
+        const editToggle = document.getElementById('editToggle');
+        let hideTimeout = null;
+
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            editToggle.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!editor.isActive) editToggle.classList.remove('show');
+            }, 400);
+        });
+        editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+        editToggle.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!editor.isActive) editToggle.classList.remove('show');
+            }, 400);
+        });
+        hotzone.addEventListener('click', () => editor.toggleEditMode());
+        editToggle.addEventListener('click', () => editor.toggleEditMode());
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') {
+                editor.toggleEditMode();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                e.preventDefault();
+                editor.exportHtml();
+            }
+        });
+    </script>
+</body>
+
+</html>

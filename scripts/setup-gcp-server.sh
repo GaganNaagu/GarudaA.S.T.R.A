@@ -178,6 +178,20 @@ sudo systemctl restart garuda-frontend
 # 9. Configure Nginx Reverse Proxy (Domains + IP Fallback)
 log "Step 9: Configuring Nginx reverse proxy for Garuda A.S.T.R.A domains..."
 cat <<EOF | sudo tee /etc/nginx/sites-available/garuda-astra > /dev/null
+# 0. Presentation Hub (ppt.garudaastra.dpdns.org)
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ppt.garudaastra.dpdns.org;
+
+    root $INSTALL_DIR/apps/ppt-hub;
+    index index.html;
+
+    location / {
+        try_files \$uri \$uri/ =404;
+    }
+}
+
 # 1. Mobile App Direct APK Download (app.garudaastra.dpdns.org)
 server {
     listen 80;

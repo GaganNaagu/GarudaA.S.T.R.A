@@ -1,0 +1,26 @@
+[
+  {
+    "id": "phase-1-stage-2",
+    "category": "GARUDA A.S.T.R.A",
+    "title": "Phase-I: Stage-II — Progress & Live Demo",
+    "subtitle": "Interactive 10-slide web deck demonstrating 4 completed upgrades (Evidence Vault, Smart Match Ranking, Investigation Timeline, Alert Center) and cloud deployment.",
+    "badge": "HTML • 10 SLIDES",
+    "badgeType": "green",
+    "date": "2026-12-03",
+    "format": "HTML",
+    "path": "decks/phase-1-stage-2/index.html",
+    "tags": ["GARUDA A.S.T.R.A", "Stage-II", "Live Demo"]
+  },
+  {
+    "id": "phase-1-stage-1",
+    "category": "GARUDA A.S.T.R.A",
+    "title": "Phase-I: Stage-I — Initial Proposal Deck",
+    "subtitle": "Original Stage-I Major Project proposal covering problem statement, literature review, proposed architecture, and development plan.",
+    "badge": "PDF • ARCHIVE",
+    "badgeType": "",
+    "date": "2026-11-01",
+    "format": "PDF",
+    "path": "decks/phase-1-stage-1/GARUDA-ASTRA.pdf",
+    "tags": ["GARUDA A.S.T.R.A", "Stage-I", "Proposal", "PDF"]
+  }
+]

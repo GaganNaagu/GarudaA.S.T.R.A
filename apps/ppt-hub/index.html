@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation Hub — Slide Decks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090e1a;
+            --card: #111827;
+            --card-hover: #162033;
+            --border: #1e293b;
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --dim: #64748b;
+            --gold: #f59e0b;
+            --cyan: #38bdf8;
+            --green: #10b981;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-bar {
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--cyan), var(--green));
+        }
+        .container {
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 44px 28px 64px;
+            flex: 1;
+        }
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        .pill {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: var(--cyan);
+            margin-bottom: 8px;
+        }
+        .pill.green {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: var(--green);
+        }
+        .pill.gold {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold);
+        }
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 4px;
+        }
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .chip {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chip.active, .chip:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(245, 158, 11, 0.1);
+        }
+        .search-box input {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 16px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            width: 280px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box input:focus { border-color: var(--cyan); }
+        .deck-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .deck-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .deck-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56, 189, 248, 0.5);
+            background: var(--card-hover);
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .cat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--dim);
+            text-transform: uppercase;
+        }
+        .deck-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .deck-desc {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.5;
+            flex: 1;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--dim);
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 11px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-primary { background: var(--gold); color: #090e1a; }
+        .btn-secondary {
+            background: #1e293b;
+            color: var(--text);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--dim);
+            border-top: 1px solid var(--border);
+        }
+        .empty {
+            color: var(--muted);
+            padding: 40px;
+            text-align: center;
+            background: var(--card);
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+    <div class="container">
+        <header>
+            <div>
+                <div class="pill gold">PRESENTATION HUB</div>
+                <h1>All Presentations &amp; Slide Decks</h1>
+                <p class="subtitle">Browse past, current, and future HTML or PDF presentations — click any deck to present full-screen.</p>
+            </div>
+            <div class="search-box">
+                <input type="search" id="searchInput" placeholder="Search decks, topics, tags..." aria-label="Search presentations">
+            </div>
+        </header>
+
+        <div class="controls-row">
+            <div class="filter-chips" id="categoryChips"></div>
+        </div>
+
+        <main id="deckGrid" class="deck-grid"></main>
+    </div>
+
+    <footer>
+        Presentation Hub  •  Supports HTML Slide Decks (Arrow Keys / Space / Ctrl+P) &amp; PDFs
+    </footer>
+
+    <script>
+        const FALLBACK_DECKS = [
+            {
+                id: "phase-1-stage-2",
+                category: "GARUDA A.S.T.R.A",
+                title: "Phase-I: Stage-II — Progress & Live Demo",
+                subtitle: "Interactive 10-slide web deck demonstrating 4 completed upgrades (Evidence Vault, Smart Match Ranking, Investigation Timeline, Alert Center) and cloud deployment.",
+                badge: "HTML • 10 SLIDES",
+                badgeType: "green",
+                date: "2026-12-03",
+                format: "HTML",
+                path: "decks/phase-1-stage-2/index.html",
+                tags: ["GARUDA A.S.T.R.A", "Stage-II", "Live Demo"]
+            },
+            {
+                id: "phase-1-stage-1",
+                category: "GARUDA A.S.T.R.A",
+                title: "Phase-I: Stage-I — Initial Proposal Deck",
+                subtitle: "Original Stage-I Major Project proposal covering problem statement, literature review, proposed architecture, and development plan.",
+                badge: "PDF • ARCHIVE",
+                badgeType: "",
+                date: "2026-11-01",
+                format: "PDF",
+                path: "decks/phase-1-stage-1/GARUDA-ASTRA.pdf",
+                tags: ["GARUDA A.S.T.R.A", "Stage-I", "Proposal", "PDF"]
+            }
+        ];
+
+        let allDecks = [];
+        let activeCategory = "All";
+
+        function renderChips() {
+            const cats = ["All", ...new Set(allDecks.map(d => d.category || "General"))];
+            const el = document.getElementById("categoryChips");
+            el.innerHTML = cats.map(c => `
+                <button class="chip ${c === activeCategory ? 'active' : ''}" data-cat="${c}">${c}</button>
+            `).join("");
+            el.querySelectorAll(".chip").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeCategory = btn.dataset.cat;
+                    renderChips();
+                    renderDecks(document.getElementById("searchInput").value);
+                });
+            });
+        }
+
+        function renderDecks(filter = "") {
+            const grid = document.getElementById("deckGrid");
+            const q = filter.trim().toLowerCase();
+            const items = allDecks.filter(d => {
+                const catOk = activeCategory === "All" || (d.category || "General") === activeCategory;
+                const qOk = !q ||
+                    d.title.toLowerCase().includes(q) ||
+                    d.subtitle.toLowerCase().includes(q) ||
+                    (d.category || "").toLowerCase().includes(q) ||
+                    (d.tags || []).some(t => t.toLowerCase().includes(q));
+                return catOk && qOk;
+            });
+
+            if (!items.length) {
+                grid.innerHTML = `<div class="empty">No presentations match your filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(d => `
+                <article class="deck-card">
+                    <div class="card-top">
+                        <span class="pill ${d.badgeType || ''}">${d.badge || d.format || 'DECK'}</span>
+                        <span class="cat-label">${d.category || 'General'}</span>
+                    </div>
+                    <h2 class="deck-title">${d.title}</h2>
+                    <p class="deck-desc">${d.subtitle}</p>
+                    <div class="meta-row">
+                        <span>Format: ${d.format || 'HTML'}</span>
+                        <span>${d.date || ''}</span>
+                    </div>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="${d.path}">${d.format === 'PDF' ? 'Open PDF →' : 'Present Now →'}</a>
+                        <a class="btn btn-secondary" href="${d.path}" target="_blank" rel="noopener">New Tab ↗</a>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        async function loadDecks() {
+            try {
+                const res = await fetch("decks.json", { cache: "no-store" });
+                if (!res.ok) throw new Error("fetch failed");
+                allDecks = await res.json();
+            } catch (_) {
+                allDecks = FALLBACK_DECKS;
+            }
+            renderChips();
+            renderDecks();
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => renderDecks(e.target.value));
+        loadDecks();
+    </script>
+</body>
+</html>
