@@ -710,6 +710,270 @@
             outline: 1.5px dashed rgba(245, 158, 11, 0.65);
             border-radius: 4px;
         }
+
+        /* ===========================================
+           MOBILE-FIRST SPEAKER GUIDE MODAL
+           =========================================== */
+        .guide-trigger {
+            margin-left: 4px;
+            padding-left: 8px;
+            border-left: 1px solid rgba(148, 163, 184, 0.25);
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .sg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            background: rgba(4, 7, 13, 0.82);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .sg-overlay.open {
+            display: flex;
+        }
+
+        .sg-modal {
+            width: 100%;
+            height: 94dvh;
+            background: #0b1120;
+            border-top: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 18px 18px 0 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            font-family: var(--font-body);
+        }
+
+        @media (min-width: 768px) {
+            .sg-overlay {
+                align-items: center;
+                padding: 24px;
+            }
+            .sg-modal {
+                max-width: 880px;
+                height: auto;
+                max-height: 90vh;
+                border: 1px solid rgba(56, 189, 248, 0.35);
+                border-radius: 18px;
+            }
+        }
+
+        .sg-header {
+            padding: 16px 18px 12px;
+            background: #111827;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .sg-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .sg-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .sg-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sg-copy-btn {
+            background: var(--gold);
+            color: #090e1a;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            min-height: 40px;
+            transition: opacity 0.2s;
+        }
+
+        .sg-copy-btn.copied {
+            background: var(--green);
+            color: #090e1a;
+        }
+
+        .sg-close-btn {
+            background: #1e293b;
+            color: var(--text-primary);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 10px;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .sg-filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .sg-filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sg-pill {
+            flex: 0 0 auto;
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #090e1a;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .sg-pill.active {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .sg-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 18px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sg-card {
+            background: #111827;
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sg-card.common {
+            border-color: rgba(56, 189, 248, 0.35);
+            background: #0f172a;
+        }
+
+        .sg-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sg-slide-badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .sg-jump-btn {
+            background: #1e293b;
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .sg-card h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .sg-quote {
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 3px solid var(--gold);
+            padding: 10px 12px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #f1f5f9;
+        }
+
+        .sg-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sg-list li {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .sg-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .sg-list li strong {
+            color: var(--text-primary);
+        }
+
+        .sg-handoff {
+            font-size: 13px;
+            color: var(--gold);
+            background: rgba(245, 158, 11, 0.08);
+            padding: 8px 12px;
+            border-radius: 8px;
+            line-height: 1.45;
+        }
+
+        @media print {
+            .sg-overlay {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 
@@ -1321,7 +1585,31 @@
         <span id="slideCounter"
             style="min-width: 52px; text-align: center; color: var(--text-primary); font-weight: 600;">01 / 10</span>
         <button class="ctrl-btn" id="nextBtn" title="Next Slide (Right Arrow / Space)">›</button>
+        <button class="ctrl-btn guide-trigger" id="guideBtn" title="Speaker Guide (G)">Guide</button>
     </nav>
+
+    <!-- Mobile-First Speaker Guide Modal -->
+    <div class="sg-overlay" id="speakerGuideOverlay" role="dialog" aria-modal="true" aria-labelledby="sgModalTitle">
+        <div class="sg-modal">
+            <div class="sg-header">
+                <div class="sg-top-row">
+                    <div class="sg-title" id="sgModalTitle">Speaker Guide &amp; Notes</div>
+                    <div class="sg-header-actions">
+                        <button class="sg-copy-btn" id="sgCopyBtn">Copy for WhatsApp</button>
+                        <button class="sg-close-btn" id="sgCloseBtn" aria-label="Close Speaker Guide">✕</button>
+                    </div>
+                </div>
+                <div class="sg-filters" id="sgFilters" role="tablist" aria-label="Filter by Speaker">
+                    <button class="sg-pill active" data-member="all">All Speakers (1–10)</button>
+                    <button class="sg-pill" data-member="m1">Member 1 (Slides 1–3)</button>
+                    <button class="sg-pill" data-member="m2">Member 2 (Slides 4–5)</button>
+                    <button class="sg-pill" data-member="m3">Gagan (Slides 6–7)</button>
+                    <button class="sg-pill" data-member="m4">Likith S (Slides 8–10)</button>
+                </div>
+            </div>
+            <div class="sg-body" id="sgBody"></div>
+        </div>
+    </div>
 
     <script>
         /* ===========================================
@@ -1370,6 +1658,7 @@
             setupKeyboardNav() {
                 document.addEventListener('keydown', (e) => {
                     if (e.target.getAttribute('contenteditable') === 'true') return;
+                    if (document.getElementById('speakerGuideOverlay').classList.contains('open')) return;
                     if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) {
                         e.preventDefault();
                         this.showSlide(this.currentSlide + 1);
@@ -1388,6 +1677,7 @@
 
             setupWheelNav() {
                 window.addEventListener('wheel', (e) => {
+                    if (document.getElementById('speakerGuideOverlay').classList.contains('open')) return;
                     if (this.wheelLock) return;
                     if (Math.abs(e.deltaY) < 25) return;
                     this.wheelLock = true;
@@ -1508,6 +1798,14 @@
         editToggle.addEventListener('click', () => editor.toggleEditMode());
 
         document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && speakerGuide.isOpen()) {
+                speakerGuide.close();
+                return;
+            }
+            if ((e.key === 'g' || e.key === 'G') && e.target.getAttribute('contenteditable') !== 'true') {
+                speakerGuide.toggle();
+                return;
+            }
             if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') {
                 editor.toggleEditMode();
             }
@@ -1516,6 +1814,263 @@
                 editor.exportHtml();
             }
         });
+
+        /* ===========================================
+           SPEAKER GUIDE CONTROLLER (MOBILE-FIRST + COPY)
+           =========================================== */
+        const SPEAKER_GUIDE_DATA = {
+            common: {
+                urls: "Deck: https://ppt.garudaastra.dpdns.org/  |  Live Demo: https://frontend.garudaastra.dpdns.org/",
+                target: "Total Time: ~8–10 mins (~45–60s per slide) + Live System Demo",
+                qa: [
+                    ["Which AI models are used?", "YOLOv8 for face detection, 5-point facial landmark alignment for pose normalization, and AdaFace IR50 for 512-D embeddings matched via cosine similarity."],
+                    ["Similarity vs Composite Score?", "Similarity is purely cosine embedding match. Composite Score combines Similarity + Blur Quality + Recency using configurable presets (60/25/15, 80/15/5, 45/20/35)."],
+                    ["Live RTSP streams supported now?", "Currently we process uploaded/recorded CCTV clips in an isolated background subprocess. Live RTSP bounding-box streaming is in our upcoming milestones (Slide 4)."],
+                    ["Does video scanning freeze the app?", "No — heavy AI runs in an isolated Python subprocess outside FastAPI's async loop, so APIs and WebSocket alerts stay responsive."],
+                    ["Is it actually deployed?", "Yes — live on GCP behind Nginx & Cloudflare (frontend, backend, and ppt under garudaastra.dpdns.org)."]
+                ]
+            },
+            slides: [
+                {
+                    num: 1, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 1 — Title Page",
+                    start: "Good morning/afternoon respected panel members. We are presenting the Phase-I, Stage-II progress and live demonstration of GARUDA A.S.T.R.A — our AI-powered public safety surveillance, investigation, and smart response system.",
+                    points: [
+                        "Briefly introduce the team (Likith S, Gagan S G, Nishanth Hudeda, Ramprakash KS) and Guide Divakara N.",
+                        "State the goal: Stage-I pitched the concept; today we demonstrate what is actually built, integrated, and deployed live."
+                    ],
+                    handoff: "Keep Slide 1 under 20 seconds and move straight to Slide 2."
+                },
+                {
+                    num: 2, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 2 — Project Goals & Why We Upgraded",
+                    start: "To understand why we built these upgrades, let's look at the practical limitation in our initial baseline system.",
+                    points: [
+                        "The Problem: Stage-I could match a face in a video, but raw CCTV produces hundreds of frames. A simple 'Match Found' alert without scene context, blur quality, or history forces manual re-checking.",
+                        "Our Upgrade Goal: Evolve from basic detection into a verifiable workflow: Detect → Verify → Rank → Reconstruct → Alert → Respond.",
+                        "Point to Screenshot (Right): Live Command Overview on GCP showing sample demo cases, active sighting matches, and event log."
+                    ],
+                    handoff: ""
+                },
+                {
+                    num: 3, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 3 — Proposed Upgrades & Completion Status",
+                    start: "Here is our current completion status across all proposed upgrades.",
+                    points: [
+                        "Top KPI Strip: Baseline System Completed ✓, Core Upgrades 4 / 4 Done (100%) ✓, Cloud Hosted ✓.",
+                        "Completed (Left): 1. Evidence Vault, 2. Investigation Timeline, 3. Smart Match Ranking, 4. Intelligent Alert Center.",
+                        "Upcoming (Right): Search Wizard, Sighting Heatmap, PDF Dossier, and Live RTSP are our next planned milestones."
+                    ],
+                    handoff: "Handoff to Member 2: 'I'll now hand over to [Nishanth/Ram] to walk through our upcoming roadmap and core engineering improvements.'"
+                },
+                {
+                    num: 4, member: "m2", speaker: "Member 2 (Nishanth / Ram)", title: "Slide 4 — Upcoming Major Project Upgrades",
+                    start: "Before showing our completed live demos, here is a clear boundary of what is still planned for future stages.",
+                    points: [
+                        "Structured Search & Dossiers: AI Search Session Wizard (camera/time filters + live % progress) & one-click PDF Case Dossier.",
+                        "Heatmaps & Analytics: Sighting Heatmap density map & AI Analytics Dashboard (frames scanned, per-camera trends).",
+                        "RTSP, Trails & Docker: Live RTSP bounding boxes, Animated Movement Trail with time scrubber, Docker deployment, & Search Priority Zones.",
+                        "Emphasize clearly: 'All 8 features on this slide are planned next steps, not yet implemented.'"
+                    ],
+                    handoff: ""
+                },
+                {
+                    num: 5, member: "m2", speaker: "Member 2 (Nishanth / Ram)", title: "Slide 5 — Core System & AI Improvements",
+                    start: "Now let's look at the four foundational improvements under the hood that make our completed system accurate, fast, and reliable.",
+                    points: [
+                        "Face Alignment & Quality: 5-point facial landmark alignment before AdaFace IR50 512-D embedding reduces pose-tilt errors; blur scoring flags low-quality crops.",
+                        "Explainable Matching: Separates raw cosine similarity, face quality, and composite score so humans know why a match ranks #1.",
+                        "Background Processing & UI: Heavy OpenCV/PyTorch runs in an isolated subprocess so FastAPI WebSockets never freeze; keep-alive tabs make switching instant.",
+                        "Cloud Hosting: Deployed live on GCP behind Nginx & Cloudflare with real-time WebSocket sync."
+                    ],
+                    handoff: "Handoff to Gagan: 'Now Gagan will present the live demos of Upgrades 1 and 2: Evidence Vault and Investigation Timeline.'"
+                },
+                {
+                    num: 6, member: "m3", speaker: "Gagan", title: "Slide 6 — Upgrade 1: Evidence Vault & Verification",
+                    start: "Thank you. Our first completed upgrade is the Evidence Vault & Verification Architecture — giving investigators visual proof instead of blind alerts.",
+                    points: [
+                        "3-Panel Comparison (Point to Screenshot): Reference Photo (left), detected CCTV Face Crop (center), and Full CCTV Context Frame (right) to inspect clothing and surroundings.",
+                        "Metadata Preservation: Stores Camera ID, timestamp, GPS, AI Similarity (94.2%), Blur Quality (88.5), and Model Version (ADAFACE-IR50).",
+                        "Human Verification: Operators click Review & Verify to toggle Unreviewed → Confirmed → Rejected.",
+                        "Immutable Audit Trail: Every decision writes a permanent ActivityLog record."
+                    ],
+                    handoff: ""
+                },
+                {
+                    num: 7, member: "m3", speaker: "Gagan", title: "Slide 7 — Upgrade 2: Investigation Timeline",
+                    start: "Once sightings are captured and verified, investigators need the full case story in chronological order — that is what our Investigation Timeline provides.",
+                    points: [
+                        "Unified History: Aggregates case registration, reference uploads, AI detections, tactical alerts, dispatch, and operator verifications into one chronological view.",
+                        "Visual Distinction: Color-coded cards distinguish system detections (e.g., 94.2% MATCH, HIGH SEVERITY Alert) from human actions.",
+                        "Filtering & Deep Links: Filter by All Events, Sightings, Alerts, or Operator Actions, and jump directly to the linked evidence crop or alert."
+                    ],
+                    handoff: "Handoff to Likith: 'Next, Likith will cover Upgrades 3 and 4 — Smart Match Ranking, Intelligent Alert Center, and our live cloud deployment.'"
+                },
+                {
+                    num: 8, member: "m4", speaker: "Likith S", title: "Slide 8 — Upgrade 3: Smart Match Ranking",
+                    start: "Thanks Gagan. When multiple candidate sightings are detected, investigators need to know which lead to check first.",
+                    points: [
+                        "Composite Formula (Point to Gold Box): Score = w₁ × Similarity + w₂ × Quality + w₃ × Recency.",
+                        "3 Weight Presets: Balanced (60/25/15), Biometric Strict (80/15/5 for strict facial match), and Recent Sightings (45/20/35 for active pursuit).",
+                        "Score Breakdown Tooltip (Point to Screenshot): Hovering or clicking any candidate shows exact per-metric contributions — making ranking 100% explainable."
+                    ],
+                    handoff: ""
+                },
+                {
+                    num: 9, member: "m4", speaker: "Likith S", title: "Slide 9 — Upgrade 4: Alert Center & Cloud Hosting",
+                    start: "Our fourth upgrade brings together application-level Alert Triage and our live production infrastructure.",
+                    points: [
+                        "Application Achievement: Auto-classifies alerts into High, Medium, and Low priority with Composite % badges, multi-attribute filters, batch actions, and patrol assignment.",
+                        "Infrastructure Achievement: Hosted live on GCP behind Nginx and Cloudflare with separate frontend, backend, and ppt services under garudaastra.dpdns.org.",
+                        "Automated CI/CD: GitHub Actions handles selective server deployments and cloud Android APK builds."
+                    ],
+                    handoff: ""
+                },
+                {
+                    num: 10, member: "m4", speaker: "Likith S", title: "Slide 10 — Conclusion & Live Demo Transition",
+                    start: "To conclude, GARUDA A.S.T.R.A has progressed from a proposed surveillance concept into a working, cloud-hosted investigation and response platform.",
+                    points: [
+                        "4 / 4 Core Upgrades Complete: Evidence Vault, Investigation Timeline, Smart Match Ranking, and Intelligent Alert Center.",
+                        "Explainable & Verifiable: 5-point aligned AdaFace IR50 matching, composite ranking, and human-in-the-loop accountability.",
+                        "Live Demo Transition: 'Thank you. We will now switch to https://frontend.garudaastra.dpdns.org for our live system demonstration.'"
+                    ],
+                    handoff: "Open https://frontend.garudaastra.dpdns.org/ in Chrome for the live walkthrough."
+                }
+            ]
+        };
+
+        class SpeakerGuideModal {
+            constructor() {
+                this.overlay = document.getElementById('speakerGuideOverlay');
+                this.body = document.getElementById('sgBody');
+                this.copyBtn = document.getElementById('sgCopyBtn');
+                this.selectedMember = 'all';
+
+                document.getElementById('guideBtn').addEventListener('click', () => this.open());
+                document.getElementById('sgCloseBtn').addEventListener('click', () => this.close());
+                this.overlay.addEventListener('click', (e) => {
+                    if (e.target === this.overlay) this.close();
+                });
+
+                document.getElementById('sgFilters').querySelectorAll('.sg-pill').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        this.selectedMember = btn.dataset.member;
+                        document.querySelectorAll('.sg-pill').forEach(b => b.classList.toggle('active', b === btn));
+                        this.render();
+                    });
+                });
+
+                this.copyBtn.addEventListener('click', () => this.copyText());
+                this.render();
+            }
+
+            isOpen() {
+                return this.overlay.classList.contains('open');
+            }
+
+            open() {
+                this.overlay.classList.add('open');
+            }
+
+            close() {
+                this.overlay.classList.remove('open');
+            }
+
+            toggle() {
+                this.isOpen() ? this.close() : this.open();
+            }
+
+            getFilteredSlides() {
+                return this.selectedMember === 'all'
+                    ? SPEAKER_GUIDE_DATA.slides
+                    : SPEAKER_GUIDE_DATA.slides.filter(s => s.member === this.selectedMember);
+            }
+
+            render() {
+                const { urls, target, qa } = SPEAKER_GUIDE_DATA.common;
+                const filtered = this.getFilteredSlides();
+
+                const commonHtml = `
+                    <div class="sg-card common">
+                        <div class="sg-card-head">
+                            <span class="sg-slide-badge" style="color: var(--cyan); border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.12);">COMMON INFO</span>
+                        </div>
+                        <h3>Quick Reference &amp; Q&amp;A</h3>
+                        <ul class="sg-list">
+                            <li><strong>URLs:</strong> ${urls}</li>
+                            <li><strong>Pacing:</strong> ${target}</li>
+                            ${qa.map(([q, a]) => `<li><strong>${q}</strong> ${a}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+
+                const slidesHtml = filtered.map(s => `
+                    <div class="sg-card">
+                        <div class="sg-card-head">
+                            <span class="sg-slide-badge">${s.speaker}</span>
+                            <button class="sg-jump-btn" data-slide="${s.num - 1}">Go to Slide ${s.num} →</button>
+                        </div>
+                        <h3>${s.title}</h3>
+                        <div class="sg-quote">"${s.start}"</div>
+                        <ul class="sg-list">
+                            ${s.points.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                        ${s.handoff ? `<div class="sg-handoff"><strong>Tip / Handoff:</strong> ${s.handoff}</div>` : ''}
+                    </div>
+                `).join('');
+
+                this.body.innerHTML = commonHtml + slidesHtml;
+                this.body.querySelectorAll('.sg-jump-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        deck.showSlide(parseInt(btn.dataset.slide, 10));
+                        this.close();
+                    });
+                });
+            }
+
+            buildCopyString() {
+                const { urls, target, qa } = SPEAKER_GUIDE_DATA.common;
+                const filtered = this.getFilteredSlides();
+                const labelMap = {
+                    all: "All Speakers (Slides 1–10)",
+                    m1: "Member 1 — Nishanth / Ram (Slides 1–3)",
+                    m2: "Member 2 — Nishanth / Ram (Slides 4–5)",
+                    m3: "Gagan (Slides 6–7)",
+                    m4: "Likith S (Slides 8–10)"
+                };
+
+                let out = `*GARUDA A.S.T.R.A — Speaker Guide*\n*Selection:* ${labelMap[this.selectedMember]}\n${urls}\n${target}\n\n`;
+                filtered.forEach(s => {
+                    out += `*${s.title}* (${s.speaker})\n`;
+                    out += `• Start: "${s.start}"\n`;
+                    s.points.forEach(p => { out += `• ${p}\n`; });
+                    if (s.handoff) out += `• Handoff: ${s.handoff}\n`;
+                    out += `\n`;
+                });
+                out += `*Quick Q&A Cheat Sheet:*\n`;
+                qa.forEach(([q, a]) => { out += `• *${q}* ${a}\n`; });
+                return out.trim();
+            }
+
+            async copyText() {
+                const text = this.buildCopyString();
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch (_) {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                this.copyBtn.classList.add('copied');
+                this.copyBtn.textContent = 'Copied ✓';
+                setTimeout(() => {
+                    this.copyBtn.classList.remove('copied');
+                    this.copyBtn.textContent = 'Copy for WhatsApp';
+                }, 2000);
+            }
+        }
+
+        const speakerGuide = new SpeakerGuideModal();
     </script>
 </body>
 
