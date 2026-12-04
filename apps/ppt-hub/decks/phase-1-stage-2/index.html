@@ -871,12 +871,12 @@
                                 </div>
                                 <div class="tracker-row" style="grid-template-columns: 120px 1fr 110px;">
                                     <span class="tracker-phase">Upgrade 2</span>
-                                    <span>Smart Match Ranking &amp; Composite Scoring</span>
+                                    <span>Investigation Timeline (Chronological Case View)</span>
                                     <span class="status-chip status-done">DONE ✓</span>
                                 </div>
                                 <div class="tracker-row" style="grid-template-columns: 120px 1fr 110px;">
                                     <span class="tracker-phase">Upgrade 3</span>
-                                    <span>Investigation Timeline (Chronological Case View)</span>
+                                    <span>Smart Match Ranking &amp; Composite Scoring</span>
                                     <span class="status-chip status-done">DONE ✓</span>
                                 </div>
                                 <div class="tracker-row" style="grid-template-columns: 120px 1fr 110px;">
@@ -912,13 +912,71 @@
             </section>
 
             <!-- ===================================================
+                 SLIDE 9: REMAINING ROADMAP (PHASE 3 & PHASE 4)
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 9: Remaining Roadmap">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill">03 • Planned Roadmap (Not Yet Implemented)</div>
+                        <h2 class="slide-title">Upcoming Major Project Upgrades</h2>
+                        <p class="slide-subtitle">Following the 4 completed upgrades, these planned modules will add
+                            structured search, spatial analytics, and live RTSP ops.</p>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="card border-gold reveal delay-1">
+                            <div class="tag-pill gold">PLANNED • SEARCH &amp; REPORTS</div>
+                            <div class="card-heading">Structured Search &amp; Dossiers</div>
+                            <ul class="bullet-list">
+                                <li><strong>AI Search Session Wizard:</strong> Multi-step search console configuring
+                                    target, camera subset, and threshold with live WebSocket % progress.</li>
+                                <li><strong>PDF Case Dossier:</strong> One-click server-side report compiling
+                                    demographics, evidence crops, and timeline logs.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card border-cyan reveal delay-2">
+                            <div class="tag-pill">PLANNED • SPATIAL &amp; ANALYTICS</div>
+                            <div class="card-heading">Heatmaps &amp; Analytics</div>
+                            <ul class="bullet-list">
+                                <li><strong>Sighting Heatmap:</strong> Spatial density overlay on the map with
+                                    interactive radius and time-range controls.</li>
+                                <li><strong>AI Analytics Dashboard:</strong> Case summary cards and per-camera detection
+                                    trend charts.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card border-purple reveal delay-3">
+                            <div class="tag-pill purple">PLANNED • LIVE OPS &amp; PROD</div>
+                            <div class="card-heading">RTSP, Trails &amp; Docker</div>
+                            <ul class="bullet-list">
+                                <li><strong>Live RTSP Processing:</strong> Real-time stream reader with live
+                                    bounding-box overlays.</li>
+                                <li><strong>Movement Trail:</strong> Chronological multi-camera trajectory playback with
+                                    time scrubber.</li>
+                                <li><strong>Docker Deployment:</strong> Turnkey containerized stack &amp; <strong>Search
+                                        Priority Zones</strong> recommendations.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE,
+                            JSSSTU</span>
+                        <span class="slide-num">04 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
                  SLIDE 4: ARCHITECTURE & 5-POINT ALIGNED AI PIPELINE
                  =================================================== -->
             <section class="slide" aria-label="Slide 4: Architecture and AI Pipeline">
                 <div class="top-bar"></div>
                 <div class="slide-inner">
                     <div class="slide-header reveal">
-                        <div class="tag-pill">03 • Key Improvements</div>
+                        <div class="tag-pill">04 • Key Improvements</div>
                         <h2 class="slide-title">Core System &amp; AI Improvements</h2>
                         <p class="slide-subtitle">Four foundational improvements that make identification more accurate,
                             explainable, and responsive.</p>
@@ -974,7 +1032,7 @@
                     <div class="slide-footer">
                         <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE,
                             JSSSTU</span>
-                        <span class="slide-num">04 / 10</span>
+                        <span class="slide-num">05 / 10</span>
                     </div>
                 </div>
             </section>
@@ -986,7 +1044,7 @@
                 <div class="top-bar"></div>
                 <div class="slide-inner">
                     <div class="slide-header reveal">
-                        <div class="tag-pill green">04 • Upgrade 1</div>
+                        <div class="tag-pill green">05 • Upgrade 1</div>
                         <h2 class="slide-title">Evidence Vault &amp; Verification Architecture — Live Demo</h2>
                         <p class="slide-subtitle">Full forensic record per sighting with 3-panel visual comparison and
                             human-in-the-loop verification state machine.</p>
@@ -1023,57 +1081,6 @@
                     <div class="slide-footer">
                         <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE,
                             JSSSTU</span>
-                        <span class="slide-num">05 / 10</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
-                 SLIDE 6: UPGRADE 2 DEMO — SMART MATCH RANKING (PHASE 2.2)
-                 =================================================== -->
-            <section class="slide" aria-label="Slide 6: Smart Match Ranking Demo">
-                <div class="top-bar"></div>
-                <div class="slide-inner">
-                    <div class="slide-header reveal">
-                        <div class="tag-pill green">05 • Upgrade 2</div>
-                        <h2 class="slide-title">Smart Match Ranking &amp; Composite Scoring Engine — Live Demo</h2>
-                        <p class="slide-subtitle">Replaced binary match/no-match with a transparent, weighted NumPy
-                            leaderboard and interactive score breakdown tooltip.</p>
-                    </div>
-
-                    <div class="grid-2-rev">
-                        <div class="screenshot-frame reveal delay-1">
-                            <div class="screenshot-img-wrap">
-                                <img src="assets/match_leaderboard_crop.png"
-                                    alt="Match Leaderboard with Score Breakdown Tooltip">
-                            </div>
-                            <div class="screenshot-caption">
-                                <span>Match Leaderboard (Sample Demo Data): Weighted Score &amp; Breakdown
-                                    Tooltip</span>
-                                <span class="live-badge">LIVE DEMO</span>
-                            </div>
-                        </div>
-
-                        <div class="card border-green reveal delay-2">
-                            <div class="tag-pill green">COMPLETED ✓</div>
-                            <div class="card-heading">Composite Scoring Engine</div>
-                            <div class="formula-box">Score = w₁ × Similarity + w₂ × Quality + w₃ × Recency</div>
-                            <ul class="bullet-list" style="margin-top: 6px;">
-                                <li><strong>3 Weight Presets:</strong> Balanced (<code>60/25/15</code>), Biometric
-                                    Strict (<code>80/15/5</code>), &amp; Recent Sightings (<code>45/20/35</code>).</li>
-                                <li><strong>Distinct Sub-Scores:</strong> Separates cosine face similarity, image
-                                    sharpness quality, and temporal recency into one rank.</li>
-                                <li><strong>Score Breakdown Tooltip:</strong> Hovering/clicking any row reveals exact
-                                    per-metric contributions for evaluator transparency.</li>
-                                <li><strong>Vectorized &amp; Tested:</strong> NumPy scoring service with REST endpoint
-                                    and automated pytest verification.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="slide-footer">
-                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE,
-                            JSSSTU</span>
                         <span class="slide-num">06 / 10</span>
                     </div>
                 </div>
@@ -1086,7 +1093,7 @@
                 <div class="top-bar"></div>
                 <div class="slide-inner">
                     <div class="slide-header reveal">
-                        <div class="tag-pill green">06 • Upgrade 3</div>
+                        <div class="tag-pill green">06 • Upgrade 2</div>
                         <h2 class="slide-title">Investigation Timeline — Live Demo</h2>
                         <p class="slide-subtitle">Chronological reconstruction of AI detections, alerts, and operator
                             verifications for every case.</p>
@@ -1128,13 +1135,64 @@
             </section>
 
             <!-- ===================================================
+                 SLIDE 6: UPGRADE 2 DEMO — SMART MATCH RANKING (PHASE 2.2)
+                 =================================================== -->
+            <section class="slide" aria-label="Slide 6: Smart Match Ranking Demo">
+                <div class="top-bar"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <div class="tag-pill green">07 • Upgrade 3</div>
+                        <h2 class="slide-title">Smart Match Ranking &amp; Composite Scoring Engine — Live Demo</h2>
+                        <p class="slide-subtitle">Replaced binary match/no-match with a transparent, weighted NumPy
+                            leaderboard and interactive score breakdown tooltip.</p>
+                    </div>
+
+                    <div class="grid-2-rev">
+                        <div class="screenshot-frame reveal delay-1">
+                            <div class="screenshot-img-wrap">
+                                <img src="assets/match_leaderboard_crop.png"
+                                    alt="Match Leaderboard with Score Breakdown Tooltip">
+                            </div>
+                            <div class="screenshot-caption">
+                                <span>Match Leaderboard (Sample Demo Data): Weighted Score &amp; Breakdown
+                                    Tooltip</span>
+                                <span class="live-badge">LIVE DEMO</span>
+                            </div>
+                        </div>
+
+                        <div class="card border-green reveal delay-2">
+                            <div class="tag-pill green">COMPLETED ✓</div>
+                            <div class="card-heading">Composite Scoring Engine</div>
+                            <div class="formula-box">Score = w₁ × Similarity + w₂ × Quality + w₃ × Recency</div>
+                            <ul class="bullet-list" style="margin-top: 6px;">
+                                <li><strong>3 Weight Presets:</strong> Balanced (<code>60/25/15</code>), Biometric
+                                    Strict (<code>80/15/5</code>), &amp; Recent Sightings (<code>45/20/35</code>).</li>
+                                <li><strong>Distinct Sub-Scores:</strong> Separates cosine face similarity, image
+                                    sharpness quality, and temporal recency into one rank.</li>
+                                <li><strong>Score Breakdown Tooltip:</strong> Hovering/clicking any row reveals exact
+                                    per-metric contributions for evaluator transparency.</li>
+                                <li><strong>Vectorized &amp; Tested:</strong> NumPy scoring service with REST endpoint
+                                    and automated pytest verification.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE,
+                            JSSSTU</span>
+                        <span class="slide-num">08 / 10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
                  SLIDE 8: UPGRADE 4 DEMO — INTELLIGENT ALERT CENTER & CLOUD
                  =================================================== -->
             <section class="slide" aria-label="Slide 8: Intelligent Alert Center and Cloud">
                 <div class="top-bar"></div>
                 <div class="slide-inner">
                     <div class="slide-header reveal">
-                        <div class="tag-pill green">07 • Upgrade 4 &amp; Cloud Hosting</div>
+                        <div class="tag-pill green">08 • Upgrade 4 &amp; Cloud Hosting</div>
                         <h2 class="slide-title">Intelligent Alert Center &amp; Production GCP Deployment</h2>
                         <p class="slide-subtitle">Priority-tiered alert triage with batch actions and real CCTV crops,
                             hosted on GCP behind Nginx &amp; Cloudflare.</p>
@@ -1176,64 +1234,6 @@
                                         Android APK build automation.</li>
                                 </ul>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="slide-footer">
-                        <span>GARUDA A.S.T.R.A | Major Project Phase-I:Stage-II Progress Review | Dept. of CSE,
-                            JSSSTU</span>
-                        <span class="slide-num">08 / 10</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
-                 SLIDE 9: REMAINING ROADMAP (PHASE 3 & PHASE 4)
-                 =================================================== -->
-            <section class="slide" aria-label="Slide 9: Remaining Roadmap">
-                <div class="top-bar"></div>
-                <div class="slide-inner">
-                    <div class="slide-header reveal">
-                        <div class="tag-pill">08 • Planned Roadmap (Not Yet Implemented)</div>
-                        <h2 class="slide-title">Upcoming Major Project Upgrades</h2>
-                        <p class="slide-subtitle">Following the 4 completed upgrades, these planned modules will add
-                            structured search, spatial analytics, and live RTSP ops.</p>
-                    </div>
-
-                    <div class="grid-3">
-                        <div class="card border-gold reveal delay-1">
-                            <div class="tag-pill gold">PLANNED • SEARCH &amp; REPORTS</div>
-                            <div class="card-heading">Structured Search &amp; Dossiers</div>
-                            <ul class="bullet-list">
-                                <li><strong>AI Search Session Wizard:</strong> Multi-step search console configuring
-                                    target, camera subset, and threshold with live WebSocket % progress.</li>
-                                <li><strong>PDF Case Dossier:</strong> One-click server-side report compiling
-                                    demographics, evidence crops, and timeline logs.</li>
-                            </ul>
-                        </div>
-
-                        <div class="card border-cyan reveal delay-2">
-                            <div class="tag-pill">PLANNED • SPATIAL &amp; ANALYTICS</div>
-                            <div class="card-heading">Heatmaps &amp; Analytics</div>
-                            <ul class="bullet-list">
-                                <li><strong>Sighting Heatmap:</strong> Spatial density overlay on the map with
-                                    interactive radius and time-range controls.</li>
-                                <li><strong>AI Analytics Dashboard:</strong> Case summary cards and per-camera detection
-                                    trend charts.</li>
-                            </ul>
-                        </div>
-
-                        <div class="card border-purple reveal delay-3">
-                            <div class="tag-pill purple">PLANNED • LIVE OPS &amp; PROD</div>
-                            <div class="card-heading">RTSP, Trails &amp; Docker</div>
-                            <ul class="bullet-list">
-                                <li><strong>Live RTSP Processing:</strong> Real-time stream reader with live
-                                    bounding-box overlays.</li>
-                                <li><strong>Movement Trail:</strong> Chronological multi-camera trajectory playback with
-                                    time scrubber.</li>
-                                <li><strong>Docker Deployment:</strong> Turnkey containerized stack &amp; <strong>Search
-                                        Priority Zones</strong> recommendations.</li>
-                            </ul>
                         </div>
                     </div>
 
