@@ -969,6 +969,36 @@
             line-height: 1.45;
         }
 
+        .sg-section-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-top: 4px;
+        }
+
+        .sg-deep {
+            background: rgba(56, 189, 248, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sg-qa {
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
         @media print {
             .sg-overlay {
                 display: none !important;
@@ -1835,101 +1865,180 @@
                     num: 1, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 1 — Title Page",
                     start: "Good morning/afternoon respected panel members. We are presenting the Phase-I, Stage-II progress and live demonstration of GARUDA A.S.T.R.A — our AI-powered public safety surveillance, investigation, and smart response system.",
                     points: [
-                        "Briefly introduce the team (Likith S, Gagan S G, Nishanth Hudeda, Ramprakash KS) and Guide Divakara N.",
-                        "State the goal: Stage-I pitched the concept; today we demonstrate what is actually built, integrated, and deployed live."
+                        "Introduce the 4 team members (Likith S, Gagan S G, Nishanth Hudeda, Ramprakash KS) and Project Guide Divakara N (Dept. of CSE, JSSSTU).",
+                        "Set expectations immediately: Stage-I pitched the Major Project concept; today's Stage-II review demonstrates working, cloud-hosted upgrades live."
+                    ],
+                    deep: [
+                        "<strong>What GARUDA A.S.T.R.A stands for:</strong> An end-to-end public safety platform combining computer vision (CCTV face detection & recognition), structured forensic investigation, and patrol dispatch.",
+                        "<strong>Monorepo Stack:</strong> FastAPI Python backend + PostgreSQL database + Next.js React Web Dashboard + Expo React Native Patrol Mobile App + PyTorch/ONNX AI pipeline."
+                    ],
+                    slideQa: [
+                        ["Why is this called Stage-II?", "Stage-I covered problem definition, literature survey, and architecture proposal. Stage-II demonstrates our implemented core upgrades running live on cloud infrastructure."]
                     ],
                     handoff: "Keep Slide 1 under 20 seconds and move straight to Slide 2."
                 },
                 {
                     num: 2, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 2 — Project Goals & Why We Upgraded",
-                    start: "To understand why we built these upgrades, let's look at the practical limitation in our initial baseline system.",
+                    start: "To understand why we built these upgrades, let's look at the practical operational gap in our initial baseline system.",
                     points: [
-                        "The Problem: Stage-I could match a face in a video, but raw CCTV produces hundreds of frames. A simple 'Match Found' alert without scene context, blur quality, or history forces manual re-checking.",
-                        "Our Upgrade Goal: Evolve from basic detection into a verifiable workflow: Detect → Verify → Rank → Reconstruct → Alert → Respond.",
-                        "Point to Screenshot (Right): Live Command Overview on GCP showing sample demo cases, active sighting matches, and event log."
+                        "Limitations Addressed: Our baseline could register a missing person and match a face in CCTV footage, but raw video creates hundreds of detections. A simple 'Match Found' alert without scene context, quality metrics, or case history forces investigators to re-verify manually.",
+                        "Workflow Evolution: We evolved from basic detection into a verifiable 6-step investigation pipeline: Detect → Verify → Rank → Reconstruct → Alert → Respond.",
+                        "Point to Screenshot (Right): Live Command Overview running on GCP showing sample demonstration cases, active sighting matches, and the live surveillance event log."
+                    ],
+                    deep: [
+                        "<strong>Why Basic Detection Fails in Real Policing:</strong> In real surveillance, a single false positive or blurry crop wastes hours. Investigators need (1) visual proof in context, (2) a reason why match #1 is better than match #2, (3) a chronological timeline, and (4) priority-sorted alerts.",
+                        "<strong>Human-in-the-Loop Design Principle:</strong> AI acts purely as a decision-support tool—surfacing and ranking candidates—while trained human operators retain final verification and dispatch authority."
+                    ],
+                    slideQa: [
+                        ["What is new compared to your Stage-I baseline?", "Stage-I only had basic case registration, video upload, binary face matching, and simple mobile alerts. We added 4 major investigation & alerting upgrades plus full GCP cloud hosting."],
+                        ["Are the numbers on the dashboard real?", "They are seeded sample demonstration cases (e.g., Klein Moretti, Sathvik S) used to demonstrate the working AI pipeline and UI end-to-end."]
                     ],
                     handoff: ""
                 },
                 {
                     num: 3, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 3 — Proposed Upgrades & Completion Status",
-                    start: "Here is our current completion status across all proposed upgrades.",
+                    start: "Here is our current completion status showing what is built and verified versus what is planned next.",
                     points: [
-                        "Top KPI Strip: Baseline System Completed ✓, Core Upgrades 4 / 4 Done (100%) ✓, Cloud Hosted ✓.",
-                        "Completed (Left): 1. Evidence Vault, 2. Investigation Timeline, 3. Smart Match Ranking, 4. Intelligent Alert Center.",
-                        "Upcoming (Right): Search Wizard, Sighting Heatmap, PDF Dossier, and Live RTSP are our next planned milestones."
+                        "Top KPI Strip: Baseline System Completed ✓, Core Upgrades 4 / 4 Done (100%) ✓, Cloud Hosted ✓, Next Steps: Upcoming.",
+                        "Completed (Left): 1. Evidence Vault & Verification, 2. Investigation Timeline, 3. Smart Match Ranking, 4. Intelligent Alert Center.",
+                        "Upcoming (Right): Search Session Wizard, Sighting Heatmap, PDF Case Dossier, and Live RTSP + Movement Trail."
                     ],
-                    handoff: "Handoff to Member 2: 'I'll now hand over to [Nishanth/Ram] to walk through our upcoming roadmap and core engineering improvements.'"
+                    deep: [
+                        "<strong>Engineering Verification:</strong> All 4 completed upgrades are backed by PostgreSQL schema migrations (Alembic), REST API endpoints under /api/v1/, Next.js UI components, and automated pytest/build checks.",
+                        "<strong>Why Upcoming Features Are Separated:</strong> We clearly separate completed, live-demoable modules from future planned modules so the evaluation panel sees exact progress without overclaiming."
+                    ],
+                    slideQa: [
+                        ["How did you verify that all 4 upgrades work together?", "Every upgrade shares the same PostgreSQL database and FastAPI backend—a video scan creates EvidenceFile records, triggers Ranking scores, populates the Investigation Timeline, and raises prioritized Alerts."]
+                    ],
+                    handoff: "Handoff to Member 2: 'I'll now hand over to [Nishanth/Ram] to walk through our upcoming roadmap and the core engineering improvements behind these upgrades.'"
                 },
                 {
                     num: 4, member: "m2", speaker: "Member 2 (Nishanth / Ram)", title: "Slide 4 — Upcoming Major Project Upgrades",
-                    start: "Before showing our completed live demos, here is a clear boundary of what is still planned for future stages.",
+                    start: "Before diving into our live demos, here is a transparent look at the upcoming modules still planned for future stages.",
                     points: [
-                        "Structured Search & Dossiers: AI Search Session Wizard (camera/time filters + live % progress) & one-click PDF Case Dossier.",
-                        "Heatmaps & Analytics: Sighting Heatmap density map & AI Analytics Dashboard (frames scanned, per-camera trends).",
-                        "RTSP, Trails & Docker: Live RTSP bounding boxes, Animated Movement Trail with time scrubber, Docker deployment, & Search Priority Zones.",
-                        "Emphasize clearly: 'All 8 features on this slide are planned next steps, not yet implemented.'"
+                        "Structured Search & Dossiers: AI Search Session Wizard (pick target, camera subset, time range, threshold with live WebSocket % progress) & one-click PDF Case Dossier.",
+                        "Heatmaps & Analytics: Sighting Heatmap (spatial density overlay on Leaflet map) & AI Analytics Dashboard (frames scanned, per-camera detection trends).",
+                        "RTSP, Trails & Docker: Live RTSP bounding-box streaming, Animated Movement Trail with time scrubber, Docker Compose deployment, & Search Priority Zones."
+                    ],
+                    deep: [
+                        "<strong>Current vs Planned Video Ingestion:</strong> Right now, the system processes uploaded/recorded CCTV video clips (.mp4) via background jobs. Live RTSP camera stream ingestion with real-time canvas bounding boxes is planned next.",
+                        "<strong>Current vs Planned Spatial Features:</strong> The map currently shows camera and sighting markers; density heatmaps and animated multi-camera travel trajectories are planned next."
+                    ],
+                    slideQa: [
+                        ["Can you already track a person across live CCTV cameras?", "Not on live RTSP streams yet—currently we match across uploaded video clips and associate sightings by camera/timestamp. Live RTSP streaming and animated movement trails are planned next."],
+                        ["How will PDF Case Dossiers be generated?", "Server-side in Python (using WeasyPrint or ReportLab) compiling case demographics, verified evidence crops, and timeline events into a downloadable PDF."]
                     ],
                     handoff: ""
                 },
                 {
                     num: 5, member: "m2", speaker: "Member 2 (Nishanth / Ram)", title: "Slide 5 — Core System & AI Improvements",
-                    start: "Now let's look at the four foundational improvements under the hood that make our completed system accurate, fast, and reliable.",
+                    start: "Now let's look at the four foundational engineering improvements we implemented under the hood to make the system accurate, fast, and reliable.",
                     points: [
-                        "Face Alignment & Quality: 5-point facial landmark alignment before AdaFace IR50 512-D embedding reduces pose-tilt errors; blur scoring flags low-quality crops.",
-                        "Explainable Matching: Separates raw cosine similarity, face quality, and composite score so humans know why a match ranks #1.",
-                        "Background Processing & UI: Heavy OpenCV/PyTorch runs in an isolated subprocess so FastAPI WebSockets never freeze; keep-alive tabs make switching instant.",
-                        "Cloud Hosting: Deployed live on GCP behind Nginx & Cloudflare with real-time WebSocket sync."
+                        "1. Face Alignment & Quality Filtering: 5-point facial landmark alignment before AdaFace IR50 512-D embedding reduces pose-tilt errors; blur scoring flags low-quality crops.",
+                        "2. Explainable Composite Matching: Separates raw cosine similarity, face sharpness quality, and final composite rank.",
+                        "3. Background Processing & Responsive UI: Heavy OpenCV/PyTorch video scanning runs in an isolated subprocess so FastAPI WebSockets never freeze; keep-alive tabs make UI switching instant.",
+                        "4. Cloud Hosting & Real-Time Sync: Deployed on GCP behind Nginx & Cloudflare with WebSocket live updates."
+                    ],
+                    deep: [
+                        "<strong>Why 5-Point Alignment Matters:</strong> In CCTV, people rarely look straight at the camera. Using det_10g 5-point landmarks (2 eyes, nose tip, 2 mouth corners) + affine norm_crop aligns every face to a canonical template before AdaFace IR50 extracts the 512-D vector.",
+                        "<strong>Why Isolated Subprocess Inference Matters:</strong> FastAPI runs on a single Python asyncio event loop. If heavy OpenCV decoding or PyTorch inference ran directly inside an async route, all WebSocket connections and API calls would stall/timeout. Spawning an isolated subprocess keeps the API 100% responsive.",
+                        "<strong>Keep-Alive Frontend Pattern:</strong> Instead of unmounting tabs on click (which dumps state and re-fetches images), tabs stay mounted via CSS visibility with 30s client-side caching."
+                    ],
+                    slideQa: [
+                        ["Why AdaFace IR50 instead of basic DeepFace/FaceNet?", "AdaFace (Adaptive Margin Loss) is specifically trained to handle low-resolution, blurry, and angled surveillance faces better than standard high-res face recognition models."],
+                        ["How do you measure Blur Quality?", "Using OpenCV Laplacian variance / sharpness metrics on the detected face crop, normalized to a 0–100 quality score."]
                     ],
                     handoff: "Handoff to Gagan: 'Now Gagan will present the live demos of Upgrades 1 and 2: Evidence Vault and Investigation Timeline.'"
                 },
                 {
                     num: 6, member: "m3", speaker: "Gagan", title: "Slide 6 — Upgrade 1: Evidence Vault & Verification",
-                    start: "Thank you. Our first completed upgrade is the Evidence Vault & Verification Architecture — giving investigators visual proof instead of blind alerts.",
+                    start: "Thank you. Our first completed upgrade is the Evidence Vault & Verification Architecture — ensuring every AI match is backed by inspectable forensic proof.",
                     points: [
-                        "3-Panel Comparison (Point to Screenshot): Reference Photo (left), detected CCTV Face Crop (center), and Full CCTV Context Frame (right) to inspect clothing and surroundings.",
-                        "Metadata Preservation: Stores Camera ID, timestamp, GPS, AI Similarity (94.2%), Blur Quality (88.5), and Model Version (ADAFACE-IR50).",
-                        "Human Verification: Operators click Review & Verify to toggle Unreviewed → Confirmed → Rejected.",
-                        "Immutable Audit Trail: Every decision writes a permanent ActivityLog record."
+                        "3-Panel Comparison (Point to Screenshot): Reference Photo (left), detected CCTV Face Crop (center), and Full CCTV Context Frame (right) so officers can verify clothing and surroundings.",
+                        "Metadata Preservation: Stores Camera ID, timestamp, GPS coordinates, AI Similarity (94.2%), Blur Quality (88.5), and Model Version (ADAFACE-IR50).",
+                        "Human Verification Workflow: Operators click Review & Verify to transition sightings through Unreviewed → Confirmed → Rejected.",
+                        "Immutable Audit Trail: Every verification writes a permanent ActivityLog entry."
+                    ],
+                    deep: [
+                        "<strong>Database & Storage Architecture:</strong> Sighting metadata is stored in PostgreSQL (EvidenceFile / Sighting tables) while full context frames and cropped faces are saved under structured backend upload directories served safely via Nginx.",
+                        "<strong>Why Full Context Frame + Crop Both Matter:</strong> A tight face crop alone can look similar across lookalikes. Showing the full CCTV frame lets investigators verify height, build, clothing, and who the person is walking with.",
+                        "<strong>Verification State Machine:</strong> Transitioning status via REST API (PATCH) invalidates the frontend cache, updates the badge, and atomically writes an ActivityLog row with operator ID, timestamp, and notes."
+                    ],
+                    slideQa: [
+                        ["What happens if an operator accidentally confirms a wrong match?", "They can re-review and change the status to Rejected—both the previous and new actions remain recorded in the immutable ActivityLog audit trail."],
+                        ["Does the system delete rejected evidence?", "No—rejected sightings stay archived with 'Rejected' status so investigators don't waste time re-reviewing the same false lead later."]
                     ],
                     handoff: ""
                 },
                 {
                     num: 7, member: "m3", speaker: "Gagan", title: "Slide 7 — Upgrade 2: Investigation Timeline",
-                    start: "Once sightings are captured and verified, investigators need the full case story in chronological order — that is what our Investigation Timeline provides.",
+                    start: "Once sightings are captured and verified, investigators need the complete story in chronological order — not scattered across separate tables. That is what our Investigation Timeline delivers.",
                     points: [
-                        "Unified History: Aggregates case registration, reference uploads, AI detections, tactical alerts, dispatch, and operator verifications into one chronological view.",
-                        "Visual Distinction: Color-coded cards distinguish system detections (e.g., 94.2% MATCH, HIGH SEVERITY Alert) from human actions.",
-                        "Filtering & Deep Links: Filter by All Events, Sightings, Alerts, or Operator Actions, and jump directly to the linked evidence crop or alert."
+                        "Unified Chronological History: Combines case registration, reference photo uploads, AI facial detections, elevated alerts, dispatch events, and operator verifications.",
+                        "Visual Distinction: Color-coded icons and severity badges clearly separate automated AI events (e.g., 94.2% MATCH, HIGH SEVERITY Alert) from human actions.",
+                        "Category Filtering & Deep Links: Filter by All Events, Sightings, Alerts, or Operator Actions, and jump directly from any timeline entry to its evidence crop or alert."
                     ],
-                    handoff: "Handoff to Likith: 'Next, Likith will cover Upgrades 3 and 4 — Smart Match Ranking, Intelligent Alert Center, and our live cloud deployment.'"
+                    deep: [
+                        "<strong>How Aggregation Works Internally:</strong> The backend timeline endpoint (/api/v1/timeline/{case_id}) queries MissingPerson creation, EvidenceFile detections, Alert elevations, and ActivityLog entries, normalizes them into a unified event schema with timestamps, and sorts them chronologically.",
+                        "<strong>Honest Scope (No Overclaiming):</strong> The timeline itself is deterministic database aggregation—not a separate ML model. The AI generates the underlying detection and alert events, and the timeline stitches them together with human actions into an auditable case narrative."
+                    ],
+                    slideQa: [
+                        ["Is the Investigation Timeline using AI or NLP?", "No—it is deterministic multi-table database aggregation sorted by timestamp. The AI provides the detection/alert events inside it, and the timeline gives investigators a clean chronological audit trail."],
+                        ["Can an investigator jump from a timeline event to the photo?", "Yes—each detection or alert entry carries deep links straight to the corresponding Evidence Vault card or Alert record."]
+                    ],
+                    handoff: "Handoff to Likith: 'Next, Likith will present Upgrades 3 and 4 — Smart Match Ranking, Intelligent Alert Center, and our live cloud deployment.'"
                 },
                 {
-                    num: 8, member: "m4", speaker: "Likith S", title: "Slide 8 — Upgrade 3: Smart Match Ranking",
-                    start: "Thanks Gagan. When multiple candidate sightings are detected, investigators need to know which lead to check first.",
+                    num: 8, member: "likith", speaker: "Likith S", title: "Slide 8 — Upgrade 3: Smart Match Ranking",
+                    start: "Thanks Gagan. When a video scan produces multiple candidate sightings, investigators shouldn't have to guess which lead to inspect first. Our third upgrade replaces binary match/no-match results with Smart Match Ranking.",
                     points: [
                         "Composite Formula (Point to Gold Box): Score = w₁ × Similarity + w₂ × Quality + w₃ × Recency.",
                         "3 Weight Presets: Balanced (60/25/15), Biometric Strict (80/15/5 for strict facial match), and Recent Sightings (45/20/35 for active pursuit).",
-                        "Score Breakdown Tooltip (Point to Screenshot): Hovering or clicking any candidate shows exact per-metric contributions — making ranking 100% explainable."
+                        "Score Breakdown Tooltip (Point to Screenshot): Hovering or clicking any candidate shows the exact per-metric contribution — making the rank 100% explainable."
+                    ],
+                    deep: [
+                        "<strong>Why Similarity Alone Isn't Enough:</strong> A blurry, low-resolution crop can occasionally score high cosine similarity by chance. Factoring in Quality penalizes blurry false positives, while Recency surfaces fresh sightings during active searches.",
+                        "<strong>Vectorized NumPy Implementation:</strong> The ranking engine computes normalized sub-scores (0–100) using NumPy vectorized operations, applies the selected preset weights (summing to 1.0), and returns sorted candidates via REST API.",
+                        "<strong>UI Engineering Detail:</strong> The ScoreBreakdownTooltip renders via a React Portal so it never gets clipped inside scrollable table containers."
+                    ],
+                    slideQa: [
+                        ["How is Recency converted into a 0–100 score?", "Using time decay from the sighting timestamp to the current time—more recent sightings score closer to 100 while older sightings decay smoothly."],
+                        ["Can operators customize the weights?", "They can switch instantly between the 3 domain-tuned presets (Balanced 60/25/15, Biometric Strict 80/15/5, Recent Sightings 45/20/35) directly in the leaderboard UI."]
                     ],
                     handoff: ""
                 },
                 {
-                    num: 9, member: "m4", speaker: "Likith S", title: "Slide 9 — Upgrade 4: Alert Center & Cloud Hosting",
-                    start: "Our fourth upgrade brings together application-level Alert Triage and our live production infrastructure.",
+                    num: 9, member: "likith", speaker: "Likith S", title: "Slide 9 — Upgrade 4: Alert Center & Cloud Hosting",
+                    start: "Our fourth upgrade brings together application-level Alert Triage and our live production cloud infrastructure.",
                     points: [
-                        "Application Achievement: Auto-classifies alerts into High, Medium, and Low priority with Composite % badges, multi-attribute filters, batch actions, and patrol assignment.",
-                        "Infrastructure Achievement: Hosted live on GCP behind Nginx and Cloudflare with separate frontend, backend, and ppt services under garudaastra.dpdns.org.",
-                        "Automated CI/CD: GitHub Actions handles selective server deployments and cloud Android APK builds."
+                        "Application Achievement: Alerts are auto-classified into High, Medium, and Low priority tiers with Composite % badges, multi-attribute filters, batch actions, and patrol unit assignment.",
+                        "Infrastructure Achievement: Hosted live on Google Cloud Platform (GCP) behind Nginx and Cloudflare with separate services under garudaastra.dpdns.org.",
+                        "Automated CI/CD: GitHub Actions handles selective server deployments and cloud Android APK release builds."
+                    ],
+                    deep: [
+                        "<strong>Alert Priority Classification:</strong> Alerts are tiered (High / Medium / Low) based on composite confidence and case priority, letting dispatchers triage critical leads first instead of drowning in flat alert lists.",
+                        "<strong>Dual-Environment Routing:</strong> The frontend uses dynamic API/WebSocket URL resolution—talking to localhost:8000 in local dev and same-origin /api/v1 + wss:// through Nginx on GCP (port 8000 stays closed behind firewall).",
+                        "<strong>Selective CI/CD (deploy.sh):</strong> GitHub Actions pushes trigger selective restarts on the GCP VM—frontend pushes only rebuild Next.js without restarting heavy AI/backend services, and mobile-app changes build the release APK on Ubuntu cloud runners."
+                    ],
+                    slideQa: [
+                        ["Why use Cloudflare + Nginx in front of FastAPI/Next.js?", "Cloudflare provides DNS and Flexible HTTPS termination, while Nginx acts as a single-origin reverse proxy routing /api/, /ws/, and /uploads/ to FastAPI and UI traffic to Next.js—avoiding CORS issues and keeping internal ports secure."],
+                        ["What batch actions can operators perform in the Alert Center?", "Multi-select alerts to acknowledge all, dismiss false positives, or assign patrol units in bulk."]
                     ],
                     handoff: ""
                 },
                 {
-                    num: 10, member: "m4", speaker: "Likith S", title: "Slide 10 — Conclusion & Live Demo Transition",
+                    num: 10, member: "likith", speaker: "Likith S", title: "Slide 10 — Conclusion & Live Demo Transition",
                     start: "To conclude, GARUDA A.S.T.R.A has progressed from a proposed surveillance concept into a working, cloud-hosted investigation and response platform.",
                     points: [
-                        "4 / 4 Core Upgrades Complete: Evidence Vault, Investigation Timeline, Smart Match Ranking, and Intelligent Alert Center.",
-                        "Explainable & Verifiable: 5-point aligned AdaFace IR50 matching, composite ranking, and human-in-the-loop accountability.",
-                        "Live Demo Transition: 'Thank you. We will now switch to https://frontend.garudaastra.dpdns.org for our live system demonstration.'"
+                        "4 / 4 Core Upgrades Complete: Evidence Vault, Investigation Timeline, Smart Match Ranking, and Intelligent Alert Center are built, integrated, and live.",
+                        "Explainable & Verifiable: 5-point aligned AdaFace IR50 matching, weighted composite ranking, and human-in-the-loop verification ensure accountability.",
+                        "Live Demo Transition: 'Thank you for your attention. We will now switch to https://frontend.garudaastra.dpdns.org for a live demonstration of the system.'"
+                    ],
+                    deep: [
+                        "<strong>Live Demo Walkthrough Plan (2–3 mins):</strong> (1) Open frontend.garudaastra.dpdns.org → Command Overview; (2) Open Missing Persons → select Klein Moretti; (3) Show Evidence Vault 3-panel comparison & Review modal; (4) Switch to Match Leaderboard → switch weight presets & hover Score Breakdown Tooltip; (5) Open Investigation Timeline → filter events; (6) Open Intelligent Alert Center → show priority tiers."
+                    ],
+                    slideQa: [
+                        ["What is your biggest achievement in Stage-II?", "Turning raw AI face detections into an end-to-end, explainable, auditable investigation workflow—and deploying the entire stack live on GCP with automated CI/CD."]
                     ],
                     handoff: "Open https://frontend.garudaastra.dpdns.org/ in Chrome for the live walkthrough."
                 }
@@ -2009,9 +2118,26 @@
                         </div>
                         <h3>${s.title}</h3>
                         <div class="sg-quote">"${s.start}"</div>
+                        <div class="sg-section-label">What to Explain &amp; Point At</div>
                         <ul class="sg-list">
                             ${s.points.map(p => `<li>${p}</li>`).join('')}
                         </ul>
+                        ${s.deep && s.deep.length ? `
+                            <div class="sg-deep">
+                                <div class="sg-section-label" style="margin-top:0;">Deep Technical Background (Under the Hood)</div>
+                                <ul class="sg-list">
+                                    ${s.deep.map(d => `<li>${d}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                        ${s.slideQa && s.slideQa.length ? `
+                            <div class="sg-qa">
+                                <div class="sg-section-label" style="margin-top:0; color: var(--green);">Likely Panel Questions on This Slide</div>
+                                <ul class="sg-list">
+                                    ${s.slideQa.map(([q, a]) => `<li><strong>${q}</strong> ${a}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
                         ${s.handoff ? `<div class="sg-handoff"><strong>Tip / Handoff:</strong> ${s.handoff}</div>` : ''}
                     </div>
                 `).join('');
@@ -2036,11 +2162,20 @@
                     m4: "Likith S (Slides 8–10)"
                 };
 
-                let out = `*GARUDA A.S.T.R.A — Speaker Guide*\n*Selection:* ${labelMap[this.selectedMember]}\n${urls}\n${target}\n\n`;
+                let out = `*GARUDA A.S.T.R.A — Deep Speaker Guide*\n*Selection:* ${labelMap[this.selectedMember]}\n${urls}\n${target}\n\n`;
+                const stripHtml = (str) => str.replace(/<[^>]*>/g, '');
                 filtered.forEach(s => {
                     out += `*${s.title}* (${s.speaker})\n`;
                     out += `• Start: "${s.start}"\n`;
-                    s.points.forEach(p => { out += `• ${p}\n`; });
+                    s.points.forEach(p => { out += `• ${stripHtml(p)}\n`; });
+                    if (s.deep && s.deep.length) {
+                        out += `_Under the Hood:_\n`;
+                        s.deep.forEach(d => { out += `  - ${stripHtml(d)}\n`; });
+                    }
+                    if (s.slideQa && s.slideQa.length) {
+                        out += `_Panel Q&A:_\n`;
+                        s.slideQa.forEach(([q, a]) => { out += `  - *${q}* ${a}\n`; });
+                    }
                     if (s.handoff) out += `• Handoff: ${s.handoff}\n`;
                     out += `\n`;
                 });
