@@ -1601,10 +1601,9 @@
                 </div>
                 <div class="sg-filters" id="sgFilters" role="tablist" aria-label="Filter by Speaker">
                     <button class="sg-pill active" data-member="all">All Speakers (1–10)</button>
-                    <button class="sg-pill" data-member="m1">Member 1 (Slides 1–3)</button>
-                    <button class="sg-pill" data-member="m2">Member 2 (Slides 4–5)</button>
-                    <button class="sg-pill" data-member="m3">Gagan (Slides 6–7)</button>
-                    <button class="sg-pill" data-member="m4">Likith S (Slides 8–10)</button>
+                    <button class="sg-pill" data-member="ram">Ram (Slides 1–5)</button>
+                    <button class="sg-pill" data-member="gagan">Gagan (Slides 6–7)</button>
+                    <button class="sg-pill" data-member="likith">Likith S (Slides 8–10)</button>
                 </div>
             </div>
             <div class="sg-body" id="sgBody"></div>
@@ -1832,7 +1831,7 @@
             },
             slides: [
                 {
-                    num: 1, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 1 — Title Page",
+                    num: 1, member: "ram", speaker: "Ram", title: "Slide 1 — Title Page",
                     start: "Good morning/afternoon respected panel members. We are presenting the Phase-I, Stage-II progress and live demonstration of GARUDA A.S.T.R.A — our AI-powered public safety surveillance, investigation, and smart response system.",
                     points: [
                         "Briefly introduce the team (Likith S, Gagan S G, Nishanth Hudeda, Ramprakash KS) and Guide Divakara N.",
@@ -1841,7 +1840,7 @@
                     handoff: "Keep Slide 1 under 20 seconds and move straight to Slide 2."
                 },
                 {
-                    num: 2, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 2 — Project Goals & Why We Upgraded",
+                    num: 2, member: "ram", speaker: "Ram", title: "Slide 2 — Project Goals & Why We Upgraded",
                     start: "To understand why we built these upgrades, let's look at the practical limitation in our initial baseline system.",
                     points: [
                         "The Problem: Stage-I could match a face in a video, but raw CCTV produces hundreds of frames. A simple 'Match Found' alert without scene context, blur quality, or history forces manual re-checking.",
@@ -1851,17 +1850,17 @@
                     handoff: ""
                 },
                 {
-                    num: 3, member: "m1", speaker: "Member 1 (Nishanth / Ram)", title: "Slide 3 — Proposed Upgrades & Completion Status",
+                    num: 3, member: "ram", speaker: "Ram", title: "Slide 3 — Proposed Upgrades & Completion Status",
                     start: "Here is our current completion status across all proposed upgrades.",
                     points: [
                         "Top KPI Strip: Baseline System Completed ✓, Core Upgrades 4 / 4 Done (100%) ✓, Cloud Hosted ✓.",
                         "Completed (Left): 1. Evidence Vault, 2. Investigation Timeline, 3. Smart Match Ranking, 4. Intelligent Alert Center.",
                         "Upcoming (Right): Search Wizard, Sighting Heatmap, PDF Dossier, and Live RTSP are our next planned milestones."
                     ],
-                    handoff: "Handoff to Member 2: 'I'll now hand over to [Nishanth/Ram] to walk through our upcoming roadmap and core engineering improvements.'"
+                    handoff: ""
                 },
                 {
-                    num: 4, member: "m2", speaker: "Member 2 (Nishanth / Ram)", title: "Slide 4 — Upcoming Major Project Upgrades",
+                    num: 4, member: "ram", speaker: "Ram", title: "Slide 4 — Upcoming Major Project Upgrades",
                     start: "Before showing our completed live demos, here is a clear boundary of what is still planned for future stages.",
                     points: [
                         "Structured Search & Dossiers: AI Search Session Wizard (camera/time filters + live % progress) & one-click PDF Case Dossier.",
@@ -1872,7 +1871,7 @@
                     handoff: ""
                 },
                 {
-                    num: 5, member: "m2", speaker: "Member 2 (Nishanth / Ram)", title: "Slide 5 — Core System & AI Improvements",
+                    num: 5, member: "ram", speaker: "Ram", title: "Slide 5 — Core System & AI Improvements",
                     start: "Now let's look at the four foundational improvements under the hood that make our completed system accurate, fast, and reliable.",
                     points: [
                         "Face Alignment & Quality: 5-point facial landmark alignment before AdaFace IR50 512-D embedding reduces pose-tilt errors; blur scoring flags low-quality crops.",
@@ -1883,8 +1882,8 @@
                     handoff: "Handoff to Gagan: 'Now Gagan will present the live demos of Upgrades 1 and 2: Evidence Vault and Investigation Timeline.'"
                 },
                 {
-                    num: 6, member: "m3", speaker: "Gagan", title: "Slide 6 — Upgrade 1: Evidence Vault & Verification",
-                    start: "Thank you. Our first completed upgrade is the Evidence Vault & Verification Architecture — giving investigators visual proof instead of blind alerts.",
+                    num: 6, member: "gagan", speaker: "Gagan", title: "Slide 6 — Upgrade 1: Evidence Vault & Verification",
+                    start: "Thank you Ram. Our first completed upgrade is the Evidence Vault & Verification Architecture — giving investigators visual proof instead of blind alerts.",
                     points: [
                         "3-Panel Comparison (Point to Screenshot): Reference Photo (left), detected CCTV Face Crop (center), and Full CCTV Context Frame (right) to inspect clothing and surroundings.",
                         "Metadata Preservation: Stores Camera ID, timestamp, GPS, AI Similarity (94.2%), Blur Quality (88.5), and Model Version (ADAFACE-IR50).",
@@ -1894,7 +1893,7 @@
                     handoff: ""
                 },
                 {
-                    num: 7, member: "m3", speaker: "Gagan", title: "Slide 7 — Upgrade 2: Investigation Timeline",
+                    num: 7, member: "gagan", speaker: "Gagan", title: "Slide 7 — Upgrade 2: Investigation Timeline",
                     start: "Once sightings are captured and verified, investigators need the full case story in chronological order — that is what our Investigation Timeline provides.",
                     points: [
                         "Unified History: Aggregates case registration, reference uploads, AI detections, tactical alerts, dispatch, and operator verifications into one chronological view.",
@@ -1904,7 +1903,7 @@
                     handoff: "Handoff to Likith: 'Next, Likith will cover Upgrades 3 and 4 — Smart Match Ranking, Intelligent Alert Center, and our live cloud deployment.'"
                 },
                 {
-                    num: 8, member: "m4", speaker: "Likith S", title: "Slide 8 — Upgrade 3: Smart Match Ranking",
+                    num: 8, member: "likith", speaker: "Likith S", title: "Slide 8 — Upgrade 3: Smart Match Ranking",
                     start: "Thanks Gagan. When multiple candidate sightings are detected, investigators need to know which lead to check first.",
                     points: [
                         "Composite Formula (Point to Gold Box): Score = w₁ × Similarity + w₂ × Quality + w₃ × Recency.",
@@ -1914,7 +1913,7 @@
                     handoff: ""
                 },
                 {
-                    num: 9, member: "m4", speaker: "Likith S", title: "Slide 9 — Upgrade 4: Alert Center & Cloud Hosting",
+                    num: 9, member: "likith", speaker: "Likith S", title: "Slide 9 — Upgrade 4: Alert Center & Cloud Hosting",
                     start: "Our fourth upgrade brings together application-level Alert Triage and our live production infrastructure.",
                     points: [
                         "Application Achievement: Auto-classifies alerts into High, Medium, and Low priority with Composite % badges, multi-attribute filters, batch actions, and patrol assignment.",
@@ -1924,7 +1923,7 @@
                     handoff: ""
                 },
                 {
-                    num: 10, member: "m4", speaker: "Likith S", title: "Slide 10 — Conclusion & Live Demo Transition",
+                    num: 10, member: "likith", speaker: "Likith S", title: "Slide 10 — Conclusion & Live Demo Transition",
                     start: "To conclude, GARUDA A.S.T.R.A has progressed from a proposed surveillance concept into a working, cloud-hosted investigation and response platform.",
                     points: [
                         "4 / 4 Core Upgrades Complete: Evidence Vault, Investigation Timeline, Smart Match Ranking, and Intelligent Alert Center.",
@@ -2030,10 +2029,9 @@
                 const filtered = this.getFilteredSlides();
                 const labelMap = {
                     all: "All Speakers (Slides 1–10)",
-                    m1: "Member 1 — Nishanth / Ram (Slides 1–3)",
-                    m2: "Member 2 — Nishanth / Ram (Slides 4–5)",
-                    m3: "Gagan (Slides 6–7)",
-                    m4: "Likith S (Slides 8–10)"
+                    ram: "Ram (Slides 1–5)",
+                    gagan: "Gagan (Slides 6–7)",
+                    likith: "Likith S (Slides 8–10)"
                 };
 
                 let out = `*GARUDA A.S.T.R.A — Speaker Guide*\n*Selection:* ${labelMap[this.selectedMember]}\n${urls}\n${target}\n\n`;
